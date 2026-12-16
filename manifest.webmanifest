@@ -1,0 +1,1 @@
+{"name": "바른테크&OA", "short_name": "바른테크&OA", "start_url": ".", "display": "standalone", "background_color": "#0a1a38", "theme_color": "#0a1a38", "icons": [{"src": "app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "app-icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
