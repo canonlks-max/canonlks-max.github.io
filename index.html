@@ -570,6 +570,13 @@
   .sheet__fig img{width:104px;height:auto;display:block;border-radius:10px}
   .sheet__fig figcaption{font-size:.76rem;line-height:1.62;color:var(--ink-2);min-width:0}
   .sheet__fig figcaption b{display:block;font-size:.84rem;font-weight:750;color:var(--ink);margin-bottom:.12rem;letter-spacing:-.02em}
+  .sheet__figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;max-width:560px;margin:1.05rem 0 0}
+  .sheet__figs[hidden]{display:none}
+  .sheet__figs figure{margin:0;display:flex;flex-direction:column;min-width:0}
+  .sheet__figs .sheet__figbox{overflow:hidden;aspect-ratio:4/3;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
+  .sheet__figs .sheet__figbox img{width:100%;height:100%;object-fit:cover;display:block}
+  .sheet__figs figcaption{margin-top:.4rem;font-size:.72rem;line-height:1.5;color:var(--ink-2);min-width:0}
+  .sheet__figs figcaption b{display:block;font-size:.8rem;font-weight:750;color:var(--ink);margin-bottom:.08rem;letter-spacing:-.02em}
 
   .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:1rem 0 0;padding:0;list-style:none}
   .tags li{font-size:.75rem;font-weight:600;padding:.22rem .6rem;border-radius:999px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
@@ -1152,6 +1159,7 @@
           <img id="sheet-fig-img" src="aed-wall.jpg" alt="" width="306" height="473" decoding="async">
           <figcaption><b id="sheet-fig-t"></b><span id="sheet-fig-c"></span></figcaption>
         </figure>
+        <div class="sheet__figs" id="sheet-figs" hidden></div>
         <ul class="tags" id="sheet-tags"></ul>
         <div class="sheet__cta">
           <a class="btn btn--primary" id="sheet-tel" href="tel:010-8247-9007">전화 문의</a>
@@ -1202,12 +1210,10 @@
       pos: "50% 50%",
       alt: "캐논 imageFORCE C3126 컬러 디지털 복합기",
       lead: "캐논 디지털 복합기부터 업무용 레이저·잉크젯 프린터, 건축·포스터용 대형 플로터와 정품 소모품까지 사무실에 필요한 출력 환경을 한 번에 제안합니다. 판매와 장기·단기 임대, 설치 후 정기 점검까지 한 창구에서 책임집니다.",
-      fig: {
-        img: "plotter.jpg",
-        alt: "사무실에 설치되어 건축 도면과 컬러 포스터를 출력 중인 캐논 대형 플로터 프린터",
-        t: "캐논 대형 플로터 (imagePROGRAF)",
-        c: "건축·설계 도면(CAD)부터 고화질 포스터·배너까지 출력하는 GP-5200·GP-5300 및 TM 시리즈를 공급하며, PFI 정품 잉크와 유지보수까지 함께 지원합니다."
-      },
+      figs: [
+        { img: "oa-c7165.jpg", alt: "피니셔와 대용량 급지 유닛이 결합된 캐논 imageFORCE C7165 컬러 복합기 본체+피니셔 세트", t: "imageFORCE C7165 · 본체 + 피니셔 세트", c: "분당 65매 고속 컬러 복합기 imageFORCE C7165에 외부형 피니셔와 대용량 급지 유닛을 결합한 구성입니다. 대량 출력물의 스테이플·정리까지 한 번에 처리합니다." },
+        { img: "plotter.jpg", alt: "사무실에 설치되어 건축 도면과 컬러 포스터를 출력 중인 캐논 대형 플로터 프린터", t: "캐논 대형 플로터 (imagePROGRAF)", c: "건축·설계 도면(CAD)부터 고화질 포스터·배너까지 출력하는 GP-5200·GP-5300 및 TM 시리즈를 공급하며, PFI 정품 잉크와 유지보수까지 함께 지원합니다." }
+      ],
       specs: [
         ["복합기", "캐논 <b>iR ADV DX</b> 시리즈 (<b>C3926 · C3930 · C5840</b> 등 흑백·컬러)"],
         ["프린터", "캐논 업무용 프린터 (<b>LBP</b> 레이저 · <b>MAXIFY GX6191</b> 등)"],
@@ -1309,6 +1315,10 @@
         ["진행", "현장 실측 → 규격 검토 → 설치 협의 → 시운전"],
         ["확정", "최종 규격·단가는 나라장터 등록정보 확인 후 확정"]
       ],
+      figs: [
+        { img: "led-wide.jpg", alt: "공공기관 강당 전면 상단에 가로로 길게 설치된 와이드 LED 전광판", t: "가로 와이드 · 전자현수막형", c: "강당·회의실 전면 상단에 가로로 길게 시공해 행사·안내 화면을 표출합니다." },
+        { img: "led-pillar.jpg", alt: "관공서·기업 로비의 기둥 벽면에 설치된 세로형 LED 전광판", t: "로비 기둥 · 벽면 설치형", c: "로비 기둥 벽면에 매립해 세로형 안내·홍보 화면을 표출합니다." }
+      ],
       tags: ["관공서", "학교", "기업", "옥외 설치"],
       mail: "바른테크&OA에 LED 전광판 견적 문의 메일 보내줘 — barun_oa@naver.com"
     },
@@ -1334,6 +1344,10 @@
         ["시공", "천장 브라켓 · 전동/수동 스크린 · 영상·음향 배선"],
         ["관리", "전북권 현장 실측 · 설치 · 사후 점검"],
         ["견적", "나라장터 등록 단가 기준 · 규격·수량에 맞춰 견적"]
+      ],
+      figs: [
+        { img: "proj-classroom.jpg", alt: "교실 천장에 흰색 브라켓으로 설치된 빔프로젝터와 전동 스크린에 투사된 화면", t: "교실 · 강의실 천장 설치형", c: "강의실·교실 천장 브라켓 고정과 전동·수동 스크린 배선을 깔끔하게 시공합니다." },
+        { img: "proj-elevation.jpg", alt: "강당 높은 천장에 천장 매립형 전동 엘리베이션 리프트로 내려온 빔프로젝터", t: "강당 · 전동 엘리베이션형", c: "높은 천장의 강당·대회의실에 천장 매립형 전동 엘리베이션 리프트로 설치합니다." }
       ],
       tags: ["학교", "공공기관", "회의실", "강당"],
       mail: "바른테크&OA에 빔프로젝터 견적 문의 메일 보내줘 — barun_oa@naver.com"
@@ -1434,6 +1448,7 @@
   var sheetFigImg = document.getElementById('sheet-fig-img');
   var sheetFigT = document.getElementById('sheet-fig-t');
   var sheetFigC = document.getElementById('sheet-fig-c');
+  var sheetFigs = document.getElementById('sheet-figs');
   var sheetTags = document.getElementById('sheet-tags');
   var sheetTel = document.getElementById('sheet-tel');
   var sheetMail = document.getElementById('sheet-mail');
@@ -1482,6 +1497,17 @@
         sheetFig.hidden = false;
       } else {
         sheetFig.hidden = true;
+      }
+    }
+    if (sheetFigs) {
+      if (d.figs && d.figs.length) {
+        sheetFigs.innerHTML = d.figs.map(function (g) {
+          return '<figure><div class="sheet__figbox"><img src="' + g.img + '" alt="' + (g.alt || g.t || '') + '" width="1000" height="750" loading="lazy" decoding="async"></div><figcaption><b>' + g.t + '</b>' + (g.c ? '<span>' + g.c + '</span>' : '') + '</figcaption></figure>';
+        }).join('');
+        sheetFigs.hidden = false;
+      } else {
+        sheetFigs.innerHTML = '';
+        sheetFigs.hidden = true;
       }
     }
     sheetMail.setAttribute('data-mail-item', d.name || '제품 견적 문의');
