@@ -1051,6 +1051,7 @@
         <div class="cbox">
           <span class="cbox__k">Tel · Fax · Mail</span>
           <div class="cline">
+            <span class="cline__label">담당자</span>
             <a class="cline__val cline__val--big" href="tel:010-8247-9007">010-8247-9007</a>
             <button class="copy" type="button" data-copy="010-8247-9007" data-done="휴대폰 번호를 복사했습니다">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 6.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1.5"/></svg>
@@ -1210,12 +1211,10 @@
       pos: "50% 50%",
       alt: "캐논 imageFORCE C3126 컬러 디지털 복합기",
       lead: "캐논 디지털 복합기부터 업무용 레이저·잉크젯 프린터, 건축·포스터용 대형 플로터와 정품 소모품까지 사무실에 필요한 출력 환경을 한 번에 제안합니다. 판매와 장기·단기 임대, 설치 후 정기 점검까지 한 창구에서 책임집니다.",
-      fig: {
-        img: "plotter.jpg",
-        alt: "사무실에 설치되어 건축 도면과 컬러 포스터를 출력 중인 캐논 대형 플로터 프린터",
-        t: "캐논 대형 플로터 (imagePROGRAF)",
-        c: "건축·설계 도면(CAD)부터 고화질 포스터·배너까지 출력하는 GP-5200·GP-5300 및 TM 시리즈를 공급하며, PFI 정품 잉크와 유지보수까지 함께 지원합니다."
-      },
+      figs: [
+        { img: "oa-c7165.jpg", alt: "피니셔와 대용량 급지 유닛이 결합된 캐논 imageFORCE C7165 컬러 복합기 본체+피니셔 세트", t: "imageFORCE C7165 · 본체 + 피니셔 세트", c: "분당 65매 고속 컬러 복합기 imageFORCE C7165에 외부형 피니셔와 대용량 급지 유닛을 결합한 구성입니다. 대량 출력물의 스테이플·정리까지 한 번에 처리합니다." },
+        { img: "plotter.jpg", alt: "사무실에 설치되어 건축 도면과 컬러 포스터를 출력 중인 캐논 대형 플로터 프린터", t: "캐논 대형 플로터 (imagePROGRAF)", c: "건축·설계 도면(CAD)부터 고화질 포스터·배너까지 출력하는 GP-5200·GP-5300 및 TM 시리즈를 공급하며, PFI 정품 잉크와 유지보수까지 함께 지원합니다." }
+      ],
       specs: [
         ["복합기", "캐논 <b>iR ADV DX</b> 시리즈 (<b>C3926 · C3930 · C5840</b> 등 흑백·컬러)"],
         ["프린터", "캐논 업무용 프린터 (<b>LBP</b> 레이저 · <b>MAXIFY GX6191</b> 등)"],
@@ -1346,6 +1345,10 @@
         ["시공", "천장 브라켓 · 전동/수동 스크린 · 영상·음향 배선"],
         ["관리", "전북권 현장 실측 · 설치 · 사후 점검"],
         ["견적", "나라장터 등록 단가 기준 · 규격·수량에 맞춰 견적"]
+      ],
+      figs: [
+        { img: "proj-classroom.jpg", alt: "교실 천장에 흰색 브라켓으로 설치된 빔프로젝터와 전동 스크린에 투사된 화면", t: "교실 · 강의실 천장 설치형", c: "강의실·교실 천장 브라켓 고정과 전동·수동 스크린 배선을 깔끔하게 시공합니다." },
+        { img: "proj-elevation.jpg", alt: "강당 높은 천장에 천장 매립형 전동 엘리베이션 리프트로 내려온 빔프로젝터", t: "강당 · 전동 엘리베이션형", c: "높은 천장의 강당·대회의실에 천장 매립형 전동 엘리베이션 리프트로 설치합니다." }
       ],
       tags: ["학교", "공공기관", "회의실", "강당"],
       mail: "바른테크&OA에 빔프로젝터 견적 문의 메일 보내줘 — barun_oa@naver.com"
