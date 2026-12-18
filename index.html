@@ -279,6 +279,10 @@
   .card__media{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--surface-2);width:100%}
   .card__media img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
   .card:hover .card__media img{transform:scale(1.045)}
+  /* 01 사무기기 종합 — 복사기 전신이 잘리지 않도록 contain + 이미지 배경 톤 맞춤 */
+  .card--fit .card__media{background:linear-gradient(180deg,#f7f8fc 0%,#f6f7fb 10%,#f3f6fb 20%,#f1f4fb 30%,#eef3f9 40%,#eaf1f9 50%,#e8eff7 60%,#e6edf7 70%,#e2ebf4 80%,#dfe7f2 90%,#dce4ef 100%)}
+  .card--fit .card__media img{object-fit:contain;padding:clamp(10px,2.4vw,16px) clamp(12px,3vw,20px)}
+  .card--fit:hover .card__media img{transform:scale(1.02)}
   @media (prefers-reduced-motion:reduce){.card:hover .card__media img{transform:none}}
   .card__num{
     position:absolute;top:.85rem;left:.85rem;z-index:2;
@@ -311,7 +315,7 @@
   .card[data-open="pc"] .card__list > span{background:rgba(14,116,144,.09);border-color:rgba(14,116,144,.22);color:color-mix(in srgb, var(--pc) 70%, var(--ink))}
   @media (min-width:760px){
     .card--wide{grid-column:1/-1;flex-direction:row;align-items:stretch}
-    .card--wide .card__media{flex:0 0 45%;width:45%;aspect-ratio:auto;align-self:stretch;min-height:238px}
+    .card--wide .card__media{flex:0 0 44%;width:44%;aspect-ratio:4/3;align-self:stretch;min-height:0}
     .card--wide .card__media img{position:absolute;inset:0;width:100%;height:100%}
     .card--wide .card__body{justify-content:center;padding:1.5rem 1.7rem}
     .card--wide .card__t{font-size:1.32rem}
@@ -392,6 +396,41 @@
   .faq details[open] .faq__sign{background:var(--brand-soft);border-color:var(--brand)}
   .faq details[open] .faq__sign::after{opacity:0}
   .faq__a{margin:0;padding:0 2.6rem 1.25rem .1rem;font-size:.88rem;line-height:1.78;color:var(--ink-2)}
+
+  /* ---------------- official partner sites ---------------- */
+  #sites{padding-top:clamp(30px,5vw,56px);padding-bottom:clamp(48px,7vw,88px)}
+  #sites .sechead{margin-bottom:clamp(20px,3.2vw,32px)}
+  .sites__grid{display:grid;gap:clamp(12px,2vw,16px);grid-template-columns:minmax(0,1fr)}
+  @media (min-width:600px){.sites__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:960px){.sites__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (min-width:1180px){.sites__grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .site{
+    display:flex;flex-direction:column;gap:.3rem;min-width:0;height:100%;
+    padding:1.15rem 1.15rem 1rem;border-radius:var(--r-md);
+    background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+    color:var(--ink);text-decoration:none;
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .site:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--brand)}
+  .site:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){.site,.site:hover{transform:none}}
+  .site__k{display:block;font-family:var(--font-label);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--brand);overflow-wrap:anywhere}
+  .site__t{display:block;margin-top:.05rem;font-size:1.04rem;font-weight:750;letter-spacing:-.025em;line-height:1.35;color:var(--ink)}
+  .site__d{display:block;font-size:.84rem;line-height:1.62;color:var(--ink-2)}
+  .site__go{
+    display:flex;align-items:center;gap:.4rem;margin-top:auto;padding-top:.9rem;
+    font-size:.82rem;font-weight:700;color:var(--brand);
+  }
+  .site__go svg{width:15px;height:15px;flex:0 0 auto;transition:transform .2s ease}
+  .site:hover .site__go svg{transform:translateX(3px)}
+  .sites__note{
+    display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;
+    margin:clamp(14px,2vw,18px) 0 0;padding:.85rem 1.05rem;border-radius:12px;
+    background:var(--surface-2);border:1px solid var(--line);
+    font-size:.82rem;font-weight:600;line-height:1.6;color:var(--ink-2);
+  }
+  .sites__note b{color:var(--ink);font-weight:750}
+  .sites__note .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);flex:0 0 auto}
 
   /* ---------------- contact ---------------- */
   .contact-band{position:relative;background:var(--dark);color:var(--on-dark);overflow:hidden;isolation:isolate}
@@ -492,6 +531,10 @@
   .sheet__hero{position:relative;height:clamp(172px,30svh,300px);background:var(--surface-2);overflow:hidden}
   .sheet__hero img{width:100%;height:100%;object-fit:cover}
   .sheet__hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,19,31,.35) 0%,rgba(8,19,31,0) 45%)}
+  /* 제품 컷아웃 사진(01 사무기기)은 상세 상단에서도 전신이 보이도록 비율 유지 */
+  .sheet__hero.is-fit{height:clamp(220px,32vw,360px);background:linear-gradient(180deg,#f7f8fc 0%,#f6f7fb 10%,#f3f6fb 20%,#f1f4fb 30%,#eef3f9 40%,#eaf1f9 50%,#e8eff7 60%,#e6edf7 70%,#e2ebf4 80%,#dfe7f2 90%,#dce4ef 100%)}
+  .sheet__hero.is-fit img{object-fit:contain;padding:clamp(8px,1.6vw,14px) 0}
+  .sheet__hero.is-fit::after{background:linear-gradient(180deg,rgba(8,19,31,.12) 0%,rgba(8,19,31,0) 34%)}
   .sheet__badge{
     position:absolute;left:1rem;bottom:.9rem;z-index:2;
     font-family:var(--font-label);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;
@@ -623,7 +666,7 @@
     <div class="wrap hero__in">
       <p class="eyebrow"><span class="dot"></span>Jeonbuk · B2B Supply &amp; Service</p>
       <h1>사무기기부터 <em>안전·안내 설비</em>까지, 한 곳에서 바르게.</h1>
-      <p class="hero__lead">디지털 복합기·조달 PC·모니터·자동심장충격기(AED)·LED 전광판을 판매부터 임대, 사후관리까지 합니다. 공공기관·지자체, 학교·G2B 조달 제품 공급 및 기업체, 공동주택(APT)까지 최적의 솔루션을 제공합니다.</p>
+      <p class="hero__lead">디지털 복합기·조달 PC·모니터·자동심장충격기(AED)·LED 전광판을 판매부터 임대, 사후관리까지 합니다. 공공기관·지자체 G2B 나라장터 조달제품 공급 및 학교장터(S2B)·기업체(B2B)·공동주택(APT)까지 최적의 솔루션을 제공합니다.</p>
       <div class="hero__cta">
         <a class="btn btn--light" href="tel:010-8247-9007">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -675,7 +718,7 @@
           <span class="hbar__no">05</span>
           <span style="min-width:0">
             <span class="hbar__t">빔프로젝터</span>
-            <span class="hbar__d">영상설비 · 스크린 시공</span>
+            <span class="hbar__d">캐논 조달제품 · 스크린 시공</span>
           </span>
           <span class="hbar__arrow" aria-hidden="true">→</span>
         </button>
@@ -706,9 +749,9 @@
       </div>
 
       <div class="cards">
-        <button class="card card--wide rv" type="button" data-open="oa" style="--a:var(--oa)">
+        <button class="card card--wide card--fit rv" type="button" data-open="oa" style="--a:var(--oa)">
           <span class="card__media">
-            <img src="oa.jpg" alt="캐논 imageRUNNER ADVANCE DX C3926 컬러 디지털 복합기" width="1000" height="750" loading="lazy" decoding="async">
+            <img src="oa.jpg" alt="캐논 imageFORCE C3126 컬러 디지털 복합기" width="1000" height="750" loading="lazy" decoding="async">
             <span class="card__veil"></span>
             <span class="card__num">01</span>
           </span>
@@ -781,10 +824,10 @@
             <span class="card__num">05</span>
           </span>
           <span class="card__body">
-            <span class="card__k">Projection · AV</span>
+            <span class="card__k">Projection · G2B</span>
             <span class="card__t">빔프로젝터</span>
-            <span class="card__d">고휘도 레이저 빔프로젝터와 스크린·배선을 회의실·강의실·강당 환경에 맞춰 일괄 설치합니다.</span>
-            <span class="card__list"><span>레이저 프로젝터</span><span>전동·수동 스크린</span><span>천장 브라켓·배선</span></span>
+            <span class="card__d">나라장터에 등록된 캐논코리아 빔프로젝터를 공급합니다. 레이저 5,200~6,200 ANSI·4K·초단초점 모델과 스크린·브라켓·배선을 회의실·강의실·강당에 맞춰 일괄 시공합니다.</span>
+            <span class="card__list"><span>캐논코리아 조달</span><span>레이저 5,200~6,200 lm</span><span>4K UHD · 초단초점</span><span>스크린·배선 시공</span></span>
             <span class="card__go">자세히 보기
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
             </span>
@@ -911,7 +954,7 @@
         </details>
         <details>
           <summary><span class="faq__q">빔프로젝터는 스크린과 배선까지 같이 해주시나요?</span><span class="faq__sign" aria-hidden="true"></span></summary>
-          <p class="faq__a">네. 천장 브라켓과 전동·수동 스크린, 영상·음향 배선까지 함께 시공합니다. 회의실·강의실·강당의 시청 거리와 조도, 창문 위치를 실측해 밝기와 화면 크기를 정하고, 기존 음향 장비가 있으면 함께 연결해 드립니다.</p>
+          <p class="faq__a">네. 나라장터에 등록된 캐논코리아 빔프로젝터를 기준으로 천장 브라켓과 전동·수동 스크린, 영상·음향 배선까지 함께 시공합니다. 회의실·강의실·강당의 시청 거리와 조도, 창문 위치를 실측해 5,200~6,200 ANSI 레이저 모델, 5,000 ANSI 4K 모델, 초단초점 모델 중 현장에 맞는 밝기와 화면 크기를 고르고, 기존 음향 장비가 있으면 함께 연결해 드립니다. 공공기관·학교는 나라장터 종합쇼핑몰(다수공급자계약) 등록 모델로 조달 절차에 따라 납품요구하실 수 있습니다.</p>
         </details>
         <details>
           <summary><span class="faq__q">조달 PC는 윈도우나 설치비가 포함되어 있나요?</span><span class="faq__sign" aria-hidden="true"></span></summary>
@@ -929,7 +972,61 @@
     </div>
   </section>
 
-  <!-- ============ 05 CONTACT ============ -->
+  <!-- ============ 05 OFFICIAL PARTNER SITES ============ -->
+  <section class="sec sec--tight" id="sites">
+    <div class="wrap">
+      <div class="sechead rv">
+        <p class="eyebrow"><span class="dot"></span>05 — Partner Sites</p>
+        <h2>공식 조달 · 파트너 사이트</h2>
+        <p>품목 사양과 조달 단가는 공식 사이트에서 먼저 확인하실 수 있습니다. 조달·제품 사양 확인 후 납품·설치·최적 견적 문의는 바른테크&amp;OA(010-8247-9007)로 연락 주세요.</p>
+      </div>
+      <div class="sites__grid rv">
+        <a class="site" href="https://shop.g2b.go.kr" target="_blank" rel="noopener noreferrer">
+          <span class="site__k">shop.g2b.go.kr</span>
+          <span class="site__t">나라장터 종합쇼핑몰</span>
+          <span class="site__d">공공기관 다수공급자계약(MAS) 조달</span>
+          <span class="site__go">사이트 바로가기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
+          </span>
+        </a>
+        <a class="site" href="https://www.s2b.kr" target="_blank" rel="noopener noreferrer">
+          <span class="site__k">www.s2b.kr</span>
+          <span class="site__t">학교장터 S2B</span>
+          <span class="site__d">학교·교육기관 지정정보처리장치</span>
+          <span class="site__go">사이트 바로가기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
+          </span>
+        </a>
+        <a class="site" href="https://kr.canon" target="_blank" rel="noopener noreferrer">
+          <span class="site__k">kr.canon</span>
+          <span class="site__t">캐논코리아</span>
+          <span class="site__d">복합기·플로터·빔프로젝터 공식</span>
+          <span class="site__go">사이트 바로가기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
+          </span>
+        </a>
+        <a class="site" href="https://treem.co.kr" target="_blank" rel="noopener noreferrer">
+          <span class="site__k">treem.co.kr</span>
+          <span class="site__t">트리엠</span>
+          <span class="site__d">조달 PC·모니터·LED 전광판</span>
+          <span class="site__go">사이트 바로가기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
+          </span>
+        </a>
+        <a class="site" href="http://www.radian.co.kr" target="_blank" rel="noopener noreferrer">
+          <span class="site__k">www.radian.co.kr</span>
+          <span class="site__t">라디안큐바이오</span>
+          <span class="site__d">하트가디언 AED 공식</span>
+          <span class="site__go">사이트 바로가기
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
+          </span>
+        </a>
+      </div>
+      <p class="sites__note rv"><span class="dot" aria-hidden="true"></span><b>공식 사이트는 새 창으로 열립니다.</b> 납품·설치·사후관리와 최적 견적은 <b>바른테크&amp;OA 010-8247-9007</b>로 문의해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ============ 06 CONTACT ============ -->
   <section class="sec contact-band" id="contact">
     <div class="contact-band__media">
       <img src="hero.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
@@ -938,7 +1035,7 @@
     <div class="wrap">
       <div class="rv">
         <div class="brandcard"><img src="logo-mark-dark.png" alt="바른테크&amp;OA — 사무기기 렌탈·판매·AS 전문 여성기업" width="669" height="270" decoding="async"></div>
-        <p class="eyebrow"><span class="dot"></span>05 — Contact</p>
+        <p class="eyebrow"><span class="dot"></span>06 — Contact</p>
         <h2>견적은 전화 한 통이면 충분합니다</h2>
         <p class="contact-band__lead">품목과 수량, 설치 장소를 말씀해 주시면 조달 기준에 맞춘 견적을 정리해 드립니다.</p>
       </div>
@@ -1041,7 +1138,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
     <div class="sheet__scroll">
-      <div class="sheet__hero">
+      <div class="sheet__hero" id="sheet-hero">
         <img id="sheet-img" src="oa.jpg" alt="" width="1000" height="750" decoding="async">
         <span class="sheet__badge" id="sheet-badge">01 · Office</span>
       </div>
@@ -1101,8 +1198,9 @@
       kicker: "Office Equipment · Total",
       badge: "01 · Office",
       img: "oa.jpg",
-      pos: "50% 22%",
-      alt: "캐논 imageRUNNER ADVANCE DX C3926 컬러 디지털 복합기",
+      fit: "contain",
+      pos: "50% 50%",
+      alt: "캐논 imageFORCE C3126 컬러 디지털 복합기",
       lead: "캐논 디지털 복합기부터 업무용 레이저·잉크젯 프린터, 건축·포스터용 대형 플로터와 정품 소모품까지 사무실에 필요한 출력 환경을 한 번에 제안합니다. 판매와 장기·단기 임대, 설치 후 정기 점검까지 한 창구에서 책임집니다.",
       fig: {
         img: "plotter.jpg",
@@ -1215,18 +1313,27 @@
       mail: "바른테크&OA에 LED 전광판 견적 문의 메일 보내줘 — barun_oa@naver.com"
     },
     projector: {
-      name: "빔프로젝터 · 영상설비",
-      kicker: "Projection · AV",
+      name: "빔프로젝터",
+      kicker: "Projection · G2B",
       badge: "05 · Projection",
       img: "projector.jpg",
       pos: "50% 8%",
       alt: "강당 천장에 설치된 고휘도 레이저 빔프로젝터와 대형 스크린",
-      lead: "회의실·강의실·강당 환경에 맞춘 고휘도 레이저 빔프로젝터와 스크린·배선 일괄 설치. 시청 거리와 조도, 창문 위치를 실측해 밝기와 화면 크기를 정하고, 천장 브라켓과 배선까지 한 번에 마무리합니다.",
+      lead: "나라장터 종합쇼핑몰에 등록된 캐논코리아 빔프로젝터를 공급합니다. 5,200~6,200 ANSI 루멘 레이저 모델과 5,000 ANSI 4K 모델, 초단초점 모델까지 갖춰 회의실·강의실·강당에 맞는 밝기와 화면 크기를 제안합니다. 시청 거리와 조도, 창문 위치를 실측해 천장 브라켓·전동/수동 스크린·영상·음향 배선까지 한 번에 시공합니다.",
       specs: [
-        ["공급", "고휘도 레이저 빔프로젝터 (회의실 · 강의실 · 강당)"],
+        ["주력", "<b>GL-LV460U</b> · 식별 <b>25558613</b><br>6,200 ANSI · WUXGA(1920×1200) · LCD 레이저"],
+        ["4K", "<b>GL-LY5504K</b> · 식별 <b>25786918</b><br>5,000 ANSI · <b>4K UHD(3840×2160)</b> · 레이저"],
+        ["표준", "<b>GL-LY452U</b> · 식별 <b>25558615</b><br>5,200 ANSI · WUXGA · 레이저"],
+        ["초단초점", "<b>GL-LP452UST</b> · 식별 <b>25558614</b><br>5,200 ANSI · WUXGA · 레이저 · 투사비 0.235:1 (80~120인치)"],
+        ["램프", "<b>GL-PX655U</b> · 식별 <b>26395111</b><br>5,500 ANSI · WUXGA<br><b>GL-PS542U</b> · 식별 <b>25785054</b> · 4,200 ANSI"],
+        ["등록", "나라장터 종합쇼핑몰 캐논코리아 비디오프로젝터 <b>6종</b>(레이저 4 · 램프 2) · 다수공급자계약(계약종료 2028.12.13)"],
+        ["광원", "레이저 <b>20,000시간</b>(ECO 30,000시간) · 램프 3,000~10,000시간"],
+        ["화질", "WUXGA 5종 · 4K UHD 1종 · 명암비 레이저 <b>5,000,000:1</b> · 램프 15,000~25,000:1"],
+        ["조정", "렌즈시프트(일부 모델) · 상하·좌우 키스톤·코너 보정 · 내장 스피커 16W"],
+        ["화면", "30~300인치 (초단초점 80~120인치)"],
         ["시공", "천장 브라켓 · 전동/수동 스크린 · 영상·음향 배선"],
-        ["조달", "공공기관 · 학교 · 기업체 맞춤 규격 제안"],
-        ["관리", "전북권 현장 실측 · 설치 · 사후 점검"]
+        ["관리", "전북권 현장 실측 · 설치 · 사후 점검"],
+        ["견적", "나라장터 등록 단가 기준 · 규격·수량에 맞춰 견적"]
       ],
       tags: ["학교", "공공기관", "회의실", "강당"],
       mail: "바른테크&OA에 빔프로젝터 견적 문의 메일 보내줘 — barun_oa@naver.com"
@@ -1315,6 +1422,7 @@
 
   /* ---------- sheet ---------- */
   var sheet = document.getElementById('sheet');
+  var sheetHero = document.getElementById('sheet-hero');
   var sheetImg = document.getElementById('sheet-img');
   var sheetBadge = document.getElementById('sheet-badge');
   var sheetKicker = document.getElementById('sheet-kicker');
@@ -1338,6 +1446,7 @@
     sheetImg.src = d.img;
     sheetImg.alt = d.alt;
     sheetImg.style.objectPosition = d.pos || '50% 50%';
+    if (sheetHero) sheetHero.classList.toggle('is-fit', d.fit === 'contain');
     sheetBadge.textContent = d.badge;
     sheetKicker.textContent = d.kicker;
     sheetTitle.textContent = d.name;
