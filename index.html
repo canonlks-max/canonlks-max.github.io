@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>바른테크&amp;OA</title>
-<meta name="description" content="바른테크&amp;OA 기업정보 · 디지털 복합기·자동심장충격기(AED)·LED 전광판·빔프로젝터 판매·임대·사후관리">
+<meta name="description" content="바른테크&amp;OA 기업정보 · 사무기기 종합(복합기·프린터·플로터)·조달 PC·모니터(트리엠)·자동심장충격기(AED)·LED 전광판·빔프로젝터 판매·임대·사후관리">
 <meta property="og:type" content="website">
 <meta property="og:title" content="바른테크&amp;OA">
 <meta property="og:description" content="바른테크&amp;OA 기업정보">
@@ -36,6 +36,7 @@
     --brand-ink:#ffffff;
     --brand-soft:#e7eefc;
     --oa:#2b62f0;
+    --pc:#0e7490;
     --aed:#0e9a74;
     --led:#b06d0a;
     --proj:#5a44c4;
@@ -69,6 +70,7 @@
       --brand-ink:#07121f;
       --brand-soft:#12243a;
       --oa:#6d9bff;
+      --pc:#5bc8dd;
       --aed:#3dc79c;
       --led:#f0b34e;
       --proj:#a99bff;
@@ -224,13 +226,19 @@
   .hbar__t{display:block;font-size:.86rem;font-weight:700;line-height:1.3;min-width:0}
   .hbar__d{display:block;font-size:.72rem;color:rgba(233,242,251,.66);line-height:1.4;margin-top:.1rem}
   .hbar__arrow{display:none;color:rgba(233,242,251,.55);font-size:.9rem}
+  @media (max-width:979px){
+    .hero__bar .hbar:last-child{grid-column:1/-1}
+  }
   @media (min-width:980px){
-    .hero__bar{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .hbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.7rem;padding:.9rem 1rem}
-    .hbar__no{font-size:.78rem}
-    .hbar__t{font-size:.92rem}
-    .hbar__d{font-size:.74rem;margin-top:.05rem}
+    .hero__bar{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .hbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.55rem;padding:.85rem .8rem}
+    .hbar__no{font-size:.75rem}
+    .hbar__t{font-size:.88rem}
+    .hbar__d{font-size:.71rem;margin-top:.05rem;line-height:1.35}
     .hbar__arrow{display:block}
+  }
+  @media (min-width:980px) and (max-width:1120px){
+    .hbar__d{display:none}
   }
 
   /* ---------------- sections ---------------- */
@@ -300,6 +308,14 @@
   }
   .card__go svg{width:15px;height:15px;transition:transform .2s ease}
   .card:hover .card__go svg{transform:translateX(3px)}
+  .card[data-open="pc"] .card__list > span{background:rgba(14,116,144,.09);border-color:rgba(14,116,144,.22);color:color-mix(in srgb, var(--pc) 70%, var(--ink))}
+  @media (min-width:760px){
+    .card--wide{grid-column:1/-1;flex-direction:row;align-items:stretch}
+    .card--wide .card__media{flex:0 0 45%;width:45%;aspect-ratio:auto;align-self:stretch;min-height:238px}
+    .card--wide .card__media img{position:absolute;inset:0;width:100%;height:100%}
+    .card--wide .card__body{justify-content:center;padding:1.5rem 1.7rem}
+    .card--wide .card__t{font-size:1.32rem}
+  }
 
   /* ---------------- values (dark) ---------------- */
   .band-dark{background:var(--dark);color:var(--on-dark);position:relative;overflow:hidden}
@@ -607,7 +623,7 @@
     <div class="wrap hero__in">
       <p class="eyebrow"><span class="dot"></span>Jeonbuk · B2B Supply &amp; Service</p>
       <h1>사무기기부터 <em>안전·안내 설비</em>까지, 한 곳에서 바르게.</h1>
-      <p class="hero__lead">디지털 복합기·자동심장충격기(AED)·LED 전광판을 판매부터 임대, 사후관리까지 합니다. 공공기관·지자체, 학교·G2B 조달 제품 공급 및 기업체, 공동주택(APT)까지 최적의 솔루션을 제공합니다.</p>
+      <p class="hero__lead">디지털 복합기·조달 PC·모니터·자동심장충격기(AED)·LED 전광판을 판매부터 임대, 사후관리까지 합니다. 공공기관·지자체, 학교·G2B 조달 제품 공급 및 기업체, 공동주택(APT)까지 최적의 솔루션을 제공합니다.</p>
       <div class="hero__cta">
         <a class="btn btn--light" href="tel:010-8247-9007">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -626,21 +642,29 @@
         <button class="hbar" type="button" data-jump="oa">
           <span class="hbar__no">01</span>
           <span style="min-width:0">
-            <span class="hbar__t">디지털 복합기·사무기기</span>
-            <span class="hbar__d">판매 · 임대 · 유지보수</span>
+            <span class="hbar__t">사무기기 종합</span>
+            <span class="hbar__d">복합기 · 프린터 · 플로터</span>
+          </span>
+          <span class="hbar__arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="hbar" type="button" data-jump="pc">
+          <span class="hbar__no">02</span>
+          <span style="min-width:0">
+            <span class="hbar__t">조달 PC · 모니터</span>
+            <span class="hbar__d">트리엠 데스크톱 · 일체형</span>
           </span>
           <span class="hbar__arrow" aria-hidden="true">→</span>
         </button>
         <button class="hbar" type="button" data-jump="aed">
-          <span class="hbar__no">02</span>
+          <span class="hbar__no">03</span>
           <span style="min-width:0">
-            <span class="hbar__t">자동심장충격기 (AED)</span>
-            <span class="hbar__d">하트가디언 본체 · 보관함</span>
+            <span class="hbar__t">자동심장충격기</span>
+            <span class="hbar__d">AED · 하트가디언 본체·보관함</span>
           </span>
           <span class="hbar__arrow" aria-hidden="true">→</span>
         </button>
         <button class="hbar" type="button" data-jump="led">
-          <span class="hbar__no">03</span>
+          <span class="hbar__no">04</span>
           <span style="min-width:0">
             <span class="hbar__t">LED 전광판</span>
             <span class="hbar__d">환경개선 · 전자현수막 · 안내</span>
@@ -648,7 +672,7 @@
           <span class="hbar__arrow" aria-hidden="true">→</span>
         </button>
         <button class="hbar" type="button" data-jump="projector">
-          <span class="hbar__no">04</span>
+          <span class="hbar__no">05</span>
           <span style="min-width:0">
             <span class="hbar__t">빔프로젝터</span>
             <span class="hbar__d">영상설비 · 스크린 시공</span>
@@ -663,7 +687,8 @@
   <div class="strip">
     <div class="wrap strip__in">
       <span class="strip__k">Supply</span>
-      <span class="strip__i">복합기 · 사무기기</span>
+      <span class="strip__i">사무기기 종합(복합기·프린터·플로터)</span>
+      <span class="strip__i">조달 PC · 모니터(트리엠)</span>
       <span class="strip__i">자동심장충격기(AED)</span>
       <span class="strip__i">LED 전광판</span>
       <span class="strip__i">빔프로젝터</span>
@@ -676,22 +701,39 @@
     <div class="wrap">
       <div class="sechead rv">
         <p class="eyebrow"><span class="dot"></span>01 — Business</p>
-        <h2>네 가지 주력 사업</h2>
-        <p>납품에서 설치, 사후 관리까지 한 창구에서 진행합니다. 카드를 누르면 품목과 공급 조건을 자세히 보실 수 있습니다.</p>
+        <h2>다섯 가지 주력 사업</h2>
+        <p>사무기기·조달 PC·안전·안내 설비를 납품에서 설치, 사후 관리까지 한 창구에서 진행합니다. 카드를 누르면 품목과 공급 조건을 자세히 보실 수 있습니다.</p>
       </div>
 
       <div class="cards">
-        <button class="card rv" type="button" data-open="oa" style="--a:var(--oa)">
+        <button class="card card--wide rv" type="button" data-open="oa" style="--a:var(--oa)">
           <span class="card__media">
             <img src="oa.jpg" alt="캐논 imageRUNNER ADVANCE DX C3926 컬러 디지털 복합기" width="1000" height="750" loading="lazy" decoding="async">
             <span class="card__veil"></span>
             <span class="card__num">01</span>
           </span>
           <span class="card__body">
-            <span class="card__k">Office Equipment</span>
-            <span class="card__t">디지털 복합기·사무기기</span>
-            <span class="card__d">복합기 판매와 임대, 소모품 공급과 유지보수를 한 번에 맡깁니다.</span>
-            <span class="card__list"><span>판매 · 임대</span><span>정품 소모품</span><span>출장 점검</span></span>
+            <span class="card__k">Office Equipment · Total</span>
+            <span class="card__t">사무기기 종합</span>
+            <span class="card__d">디지털 복합기부터 업무용 프린터, 대형 플로터와 정품 소모품까지 사무 환경에 맞춰 한 번에 공급·관리합니다.</span>
+            <span class="card__list"><span>복합기 · 프린터</span><span>대형 플로터</span><span>소모품 · 유지보수</span></span>
+            <span class="card__go">자세히 보기
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
+            </span>
+          </span>
+        </button>
+
+        <button class="card rv" type="button" data-open="pc" style="--a:var(--pc)">
+          <span class="card__media">
+            <img src="pc.jpg" alt="사무용 데스크톱 PC 본체와 24형 모니터가 설치된 사무실 책상" width="1344" height="756" loading="lazy" decoding="async">
+            <span class="card__veil"></span>
+            <span class="card__num">02</span>
+          </span>
+          <span class="card__body">
+            <span class="card__k">IT Equipment · G2B</span>
+            <span class="card__t">조달 PC · 모니터</span>
+            <span class="card__d">나라장터에 등록된 트리엠(TRIEM) 데스크톱·일체형·모니터를 품질보증 A등급으로 공급합니다. 규격서에 맞춘 조립 PC 납품도 함께 합니다.</span>
+            <span class="card__list"><span>트리엠 TRIEM</span><span>품질보증 A</span><span>G-PASS A</span><span>조립 PC</span></span>
             <span class="card__go">자세히 보기
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
             </span>
@@ -702,7 +744,7 @@
           <span class="card__media">
             <img src="aed.jpg" alt="한옥마을 연못 산책로에 설치된 하트가디언 옥외용 스탠드형 보관함(HR-OS1)" width="1000" height="750" loading="lazy" decoding="async">
             <span class="card__veil"></span>
-            <span class="card__num">02</span>
+            <span class="card__num">03</span>
           </span>
           <span class="card__body">
             <span class="card__k">Safety · AED</span>
@@ -719,7 +761,7 @@
           <span class="card__media">
             <img src="led.jpg" alt="다목적실에 설치되어 화면이 켜진 대형 LED 전광판" width="1000" height="750" loading="lazy" decoding="async">
             <span class="card__veil"></span>
-            <span class="card__num">03</span>
+            <span class="card__num">04</span>
           </span>
           <span class="card__body">
             <span class="card__k">Signage · LED</span>
@@ -736,7 +778,7 @@
           <span class="card__media">
             <img src="projector.jpg" alt="강당 천장에 설치된 고휘도 레이저 빔프로젝터와 대형 스크린" width="1000" height="750" loading="lazy" decoding="async">
             <span class="card__veil"></span>
-            <span class="card__num">04</span>
+            <span class="card__num">05</span>
           </span>
           <span class="card__body">
             <span class="card__k">Projection · AV</span>
@@ -770,7 +812,7 @@
           </span>
           <span class="value__n">01</span>
           <span class="value__t">정품 장비 공급</span>
-          <span class="value__d">정품 복합기와 소모품을 공급하고, 조달 납품 절차에 맞춰 진행합니다.</span>
+          <span class="value__d">정품 복합기·조달 PC와 소모품을 공급하고, 조달 납품 절차에 맞춰 진행합니다.</span>
         </div>
         <div class="value">
           <span class="value__ico">
@@ -870,6 +912,18 @@
         <details>
           <summary><span class="faq__q">빔프로젝터는 스크린과 배선까지 같이 해주시나요?</span><span class="faq__sign" aria-hidden="true"></span></summary>
           <p class="faq__a">네. 천장 브라켓과 전동·수동 스크린, 영상·음향 배선까지 함께 시공합니다. 회의실·강의실·강당의 시청 거리와 조도, 창문 위치를 실측해 밝기와 화면 크기를 정하고, 기존 음향 장비가 있으면 함께 연결해 드립니다.</p>
+        </details>
+        <details>
+          <summary><span class="faq__q">조달 PC는 윈도우나 설치비가 포함되어 있나요?</span><span class="faq__sign" aria-hidden="true"></span></summary>
+          <p class="faq__a">데스크톱 조달 단가에는 운영체제가 포함되지 않습니다. Windows 11 Home·Pro를 옵션으로 함께 견적하고, 현장 설치와 초기 세팅까지 포함한 실제 금액으로 안내합니다. 일체형 모델은 Windows가 포함되어 있습니다.</p>
+        </details>
+        <details>
+          <summary><span class="faq__q">트리엠 외에 조립 PC도 납품하나요?</span><span class="faq__sign" aria-hidden="true"></span></summary>
+          <p class="faq__a">네. 규격서에 맞춘 조립 PC도 납품합니다. 브랜드 조달 제품으로 예산과 규격을 맞추기 어려운 현장은 동일 사양 조립 PC로 대안을 제시하고, 납품·설치·사후 점검까지 같이 진행합니다.</p>
+        </details>
+        <details>
+          <summary><span class="faq__q">캐논 플로터나 프린터도 정품 잉크·유지보수를 지원하나요?</span><span class="faq__sign" aria-hidden="true"></span></summary>
+          <p class="faq__a">네. GP-5200·TM 시리즈 같은 캐논 imagePROGRAF 대형 플로터와 업무용 레이저·잉크젯 프린터 납품·설치는 물론, PFI 시리즈 정품 잉크(130ml·300ml)와 프린트헤드·토너 등 소모품 공급 및 정기 점검까지 함께 지원합니다.</p>
         </details>
       </div>
     </div>
@@ -1043,27 +1097,65 @@
 
   var DATA = {
     oa: {
-      name: "디지털 복합기·사무기기",
-      kicker: "Office Equipment",
+      name: "사무기기 종합",
+      kicker: "Office Equipment · Total",
       badge: "01 · Office",
       img: "oa.jpg",
       pos: "50% 22%",
       alt: "캐논 imageRUNNER ADVANCE DX C3926 컬러 디지털 복합기",
-      lead: "디지털 복합기를 판매하고 임대하며, 설치 후 소모품 공급과 유지보수까지 맡습니다. 실제 출력량과 예산에 맞춰 흑백·컬러 기종을 제안합니다.",
+      lead: "캐논 디지털 복합기부터 업무용 레이저·잉크젯 프린터, 건축·포스터용 대형 플로터와 정품 소모품까지 사무실에 필요한 출력 환경을 한 번에 제안합니다. 판매와 장기·단기 임대, 설치 후 정기 점검까지 한 창구에서 책임집니다.",
+      fig: {
+        img: "plotter.jpg",
+        alt: "사무실에 설치되어 건축 도면과 컬러 포스터를 출력 중인 캐논 대형 플로터 프린터",
+        t: "캐논 대형 플로터 (imagePROGRAF)",
+        c: "건축·설계 도면(CAD)부터 고화질 포스터·배너까지 출력하는 GP-5200·GP-5300 및 TM 시리즈를 공급하며, PFI 정품 잉크와 유지보수까지 함께 지원합니다."
+      },
       specs: [
-        ["공급", "디지털 복합기(흑백 · 컬러) 및 사무기기"],
-        ["임대", "장기 렌탈 · 단기 임대 · 유지보수 계약"],
-        ["조달", "나라장터 종합쇼핑몰 <b>전자복사기 17종</b>(흑백 7 · 컬러 10) 납품 지원"],
-        ["소모품", "정품 토너 · 드럼 공급 및 교체"],
-        ["관리", "전북권 출장 점검 · 고장 대응"]
+        ["복합기", "캐논 <b>iR ADV DX</b> 시리즈 (<b>C3926 · C3930 · C5840</b> 등 흑백·컬러)"],
+        ["프린터", "캐논 업무용 프린터 (<b>LBP</b> 레이저 · <b>MAXIFY GX6191</b> 등)"],
+        ["플로터", "캐논 <b>imagePROGRAF</b> 대형 플로터 (<b>GP-5200·5300</b> / <b>TM-5200·5300</b>)"],
+        ["조달", "나라장터 종합쇼핑몰 <b>전자복사기 17종</b>(흑백 7 · 컬러 10) 및 프린터 납품 지원"],
+        ["임대", "장기 렌탈 · 단기 임대 · 월 사용량 기반 유지보수 계약"],
+        ["소모품", "정품 토너·드럼 · 플로터 잉크(<b>PFI-8120·8320</b>) · 프린트헤드 <b>PF-07</b> · 전산소모품"],
+        ["관리", "전북권 출장 설치 · 네트워크 세팅 · 고장 대응"]
       ],
-      tags: ["관공서", "학교", "기업", "사무실"],
-      mail: "바른테크&OA에 복합기 견적 문의 메일 보내줘 — barun_oa@naver.com"
+      tags: ["관공서", "학교", "설계사무소", "기업·사무실"],
+      mail: "바른테크&OA에 사무기기(복합기·프린터·플로터) 견적 문의 메일 보내줘 — barun_oa@naver.com"
+    },
+    pc: {
+      name: "조달 PC · 모니터",
+      kicker: "IT Equipment · G2B",
+      badge: "02 · PC",
+      img: "pc.jpg",
+      pos: "42% 50%",
+      alt: "사무용 데스크톱 PC 본체와 24형 모니터가 설치된 사무실 책상",
+      lead: "나라장터 종합쇼핑몰에 등록된 트리엠(TRIEM) 데스크톱·일체형 PC와 모니터를 공급합니다. 품질보증조달물품 A등급·녹색인증·G-PASS A등급 제품으로, 학교·관공서 규격서에 맞는 사양 선택과 납품·설치를 한 창구에서 진행하며, 규격에 맞춘 조립 PC 납품까지 함께 합니다.",
+      fig: {
+        img: "pc-allinone.jpg",
+        alt: "민원 창구에 설치된 24형 일체형 PC",
+        t: "일체형 PC (TX4-A5-506H)",
+        c: "본체와 모니터가 하나로 합쳐진 24형 일체형 모델입니다. 좁은 민원 창구·상담석에서 공간을 줄이고 배선을 정리할 수 있으며, Windows가 포함되어 바로 사용할 수 있습니다."
+      },
+      specs: [
+        ["주력", "<b>TU2-RH4-526</b> · 식별 <b>25935439</b><br>Ultra 5 225 · 16GB · SSD 512GB + HDD 2TB"],
+        ["표준", "<b>TU2-RH4-506</b> · 식별 <b>25935440</b><br>Ultra 5 225 · 16GB · SSD 512GB"],
+        ["14세대", "<b>TX4-RB5-506</b> · 식별 <b>25726638</b><br>i5-14500 · 16GB · SSD 512GB"],
+        ["일체형", "<b>TX4-A5-506H</b> · 식별 <b>25902458</b><br>24형 FHD · i5-14500 · 16GB · SSD 512GB · Windows 포함"],
+        ["모니터", "<b>TRM-24BPS</b> · 식별 <b>25225675</b><br>24형 FHD · 피벗·높낮이·스피커 내장"],
+        ["등록", "트리엠 조달 등록 <b>115종</b> (데스크톱 97 · 일체형 8 · 모니터 10)"],
+        ["인증", "<b>품질보증조달물품 A등급</b> · 녹색인증 · <b>G-PASS A등급</b> · 단체표준"],
+        ["옵션", "Windows 11 Home·Pro · DVD·카드리더 · 현장 설치·초기 세팅 (별도 견적)"],
+        ["납품", "브랜드 조달 PC · 규격서에 맞춘 <b>조립 PC</b> 납품"],
+        ["관리", "전북권 납품·설치 · 전국 서비스센터 연계 AS"],
+        ["단가", "나라장터 등록 단가 기준 · 규격·수량에 맞춰 견적"]
+      ],
+      tags: ["초·중·고", "관공서", "교육청·대학", "기업·사무실"],
+      mail: "바른테크&OA에 조달 PC·모니터 견적 문의 메일 보내줘 — barun_oa@naver.com"
     },
     aed: {
       name: "자동심장충격기 (AED)",
       kicker: "Safety Equipment",
-      badge: "02 · AED",
+      badge: "03 · AED",
       img: "aed.jpg",
       pos: "70% 50%",
       alt: "한옥마을 연못 산책로에 설치된 하트가디언 옥외용 스탠드형 보관함(HR-OS1)",
@@ -1103,7 +1195,7 @@
     led: {
       name: "LED 전광판",
       kicker: "Signage · LED",
-      badge: "03 · LED",
+      badge: "04 · LED",
       img: "led.jpg",
       pos: "50% 34%",
       alt: "다목적실에 설치되어 화면이 켜진 대형 LED 전광판",
@@ -1125,7 +1217,7 @@
     projector: {
       name: "빔프로젝터 · 영상설비",
       kicker: "Projection · AV",
-      badge: "04 · Projection",
+      badge: "05 · Projection",
       img: "projector.jpg",
       pos: "50% 8%",
       alt: "강당 천장에 설치된 고휘도 레이저 빔프로젝터와 대형 스크린",
