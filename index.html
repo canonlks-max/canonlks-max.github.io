@@ -145,7 +145,7 @@
   .brand__logo{
     display:inline-flex;align-items:center;padding:0;background:transparent;box-shadow:none;
   }
-  .brand__logo img{display:block;height:38px;width:auto}
+  .brand__logo img{display:block;height:44px;width:auto}
   .brand__logo .logo-on-light{display:none}
   .nav.is-solid .brand__logo .logo-on-dark{display:none}
   .nav.is-solid .brand__logo .logo-on-light{display:block}
@@ -153,7 +153,7 @@
     .nav.is-solid .brand__logo .logo-on-dark{display:block}
     .nav.is-solid .brand__logo .logo-on-light{display:none}
   }
-  @media (min-width:560px){.brand__logo img{height:42px}}
+  @media (min-width:560px){.brand__logo img{height:50px}}
   .nav__links{display:none;margin-left:auto;gap:1.6rem}
   @media (min-width:880px){.nav__links{display:flex}}
   .nav__links a{
@@ -485,6 +485,32 @@
   .maplink:hover{text-decoration:underline;text-underline-offset:3px}
   .maplink .ico{width:15px;height:15px}
 
+  .share-note{
+    margin-top:clamp(16px,2.4vw,22px);
+    padding:14px 18px;
+    border-radius:14px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.12);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;
+  }
+  .share-note__body{min-width:0;flex:1 1 20rem}
+  .share-note__k{
+    display:inline-flex;align-items:center;gap:.35rem;
+    font-size:.72rem;font-weight:700;letter-spacing:.04em;color:#9dc0ff;
+    margin-bottom:3px;
+  }
+  .share-note__k .ico{width:13px;height:13px}
+  .share-note__txt{margin:0;font-size:.84rem;line-height:1.6;color:rgba(233,242,251,.82);word-break:keep-all}
+  .share-note__link{
+    display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;
+    padding:8px 14px;border-radius:999px;min-height:36px;
+    font-size:.79rem;font-weight:700;color:#fff;text-decoration:none;
+    background:rgba(91,147,255,.18);border:1px solid rgba(143,180,255,.35);
+    transition:background-color .18s ease,border-color .18s ease;
+  }
+  .share-note__link:hover{background:rgba(91,147,255,.3);border-color:rgba(143,180,255,.6)}
+  .share-note__link:focus-visible{outline:2px solid #8fb4ff;outline-offset:2px}
+
   /* ---------------- footer ---------------- */
   .foot{background:var(--dark);color:rgba(233,242,251,.62);border-top:1px solid rgba(255,255,255,.1);padding:clamp(26px,4vw,38px) 0 calc(24px + env(safe-area-inset-bottom))}
   .foot__in{display:grid;gap:1rem}
@@ -582,6 +608,16 @@
   .tags li{font-size:.75rem;font-weight:600;padding:.22rem .6rem;border-radius:999px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
   .sheet__cta{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.25rem}
   .sheet__cta .btn{flex:1 1 9rem}
+
+
+  /* ---------------- 조달 안내 PDF 박스 (01 사무기기 · 05 빔프로젝터) ---------------- */
+  .pdfbox{margin:1.15rem 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+  .pdfbox[hidden]{display:none}
+  .pdfbox__text{flex:1 1 12rem;min-width:0}
+  .pdfbox__ttl{margin:0;font-size:.95rem;font-weight:750;letter-spacing:-.025em;line-height:1.4;color:var(--ink)}
+  .pdfbox__note{margin:.22rem 0 0;font-size:.76rem;line-height:1.55;color:var(--muted)}
+  .pdfbox__open{flex:0 0 auto;min-height:44px;text-decoration:none;white-space:nowrap}
+  @media (max-width:479px){.pdfbox{flex-direction:column;align-items:stretch}.pdfbox__text{flex:0 0 auto}.pdfbox__open{width:100%}}
 
   /* ---------------- toast ---------------- */
   .toast{
@@ -1051,6 +1087,7 @@
         <div class="cbox">
           <span class="cbox__k">Tel · Fax · Mail</span>
           <div class="cline">
+            <span class="cline__label">담당자</span>
             <a class="cline__val cline__val--big" href="tel:010-8247-9007">010-8247-9007</a>
             <button class="copy" type="button" data-copy="010-8247-9007" data-done="휴대폰 번호를 복사했습니다">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 6.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1.5"/></svg>
@@ -1108,6 +1145,17 @@
           <p class="cbox__note">방문 상담은 전화로 일정을 잡아 주세요.</p>
         </div>
       </div>
+
+      <div class="share-note" aria-label="나눔 동행">
+        <div class="share-note__body">
+          <div class="share-note__k">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.7-9.2-8.7C1 8.5 2.9 4.5 6.8 4.5c2.2 0 4.1 1.2 5.2 3 1.1-1.8 3-3 5.2-3 3.9 0 5.8 4 4 7.3-2.2 4-9.2 8.7-9.2 8.7z"/></svg>
+            나눔 동행
+          </div>
+          <p class="share-note__txt">바른테크&amp;OA는 성인 중증 자폐성 장애인의 자립 공동체를 준비하는 ‘피터팬 재단’의 뜻에 작은 마음을 보태며 응원합니다.</p>
+        </div>
+        <a class="share-note__link" href="https://www.peterpan.or.kr/donate" target="_blank" rel="noopener noreferrer">피터팬 재단 함께하기 ↗</a>
+      </div>
     </div>
   </section>
 
@@ -1155,6 +1203,7 @@
         <p class="sheet__lead" id="sheet-lead"></p>
         <div class="gal" id="sheet-gal" hidden></div>
         <dl class="dl" id="sheet-specs"></dl>
+        <div class="pdfbox" id="sheet-pdfbox" hidden></div>
         <figure class="sheet__fig" id="sheet-fig" hidden>
           <img id="sheet-fig-img" src="aed-wall.jpg" alt="" width="306" height="473" decoding="async">
           <figcaption><b id="sheet-fig-t"></b><span id="sheet-fig-c"></span></figcaption>
@@ -1223,6 +1272,12 @@
         ["소모품", "정품 토너·드럼 · 플로터 잉크(<b>PFI-8120·8320</b>) · 프린트헤드 <b>PF-07</b> · 전산소모품"],
         ["관리", "전북권 출장 설치 · 네트워크 세팅 · 고장 대응"]
       ],
+      pdfbox: {
+        title: "나라장터 조달 복사기 안내 (흑백 7 · 컬러 10종)",
+        note: "2026.12.09 기준 · 모델별 사양·단가·식별번호 전체 확인",
+        pdf: "나라장터_쇼핑몰_복사기_제품_안내.pdf",
+        pdfLabel: "조달 복사기 안내 PDF 열기"
+      },
       tags: ["관공서", "학교", "설계사무소", "기업·사무실"],
       mail: "바른테크&OA에 사무기기(복합기·프린터·플로터) 견적 문의 메일 보내줘 — barun_oa@naver.com"
     },
@@ -1345,6 +1400,12 @@
         ["관리", "전북권 현장 실측 · 설치 · 사후 점검"],
         ["견적", "나라장터 등록 단가 기준 · 규격·수량에 맞춰 견적"]
       ],
+      pdfbox: {
+        title: "나라장터 조달 빔프로젝터 안내 (납품장소도 · 현장설치도)",
+        note: "2026.12.20 기준 · 6개 모델 인도조건별 단가·사양 전체 확인",
+        pdf: "나라장터_쇼핑몰_빔프로젝터_제품_안내.pdf",
+        pdfLabel: "조달 빔프로젝터 안내 PDF 열기"
+      },
       figs: [
         { img: "proj-classroom.jpg", alt: "교실 천장에 흰색 브라켓으로 설치된 빔프로젝터와 전동 스크린에 투사된 화면", t: "교실 · 강의실 천장 설치형", c: "강의실·교실 천장 브라켓 고정과 전동·수동 스크린 배선을 깔끔하게 시공합니다." },
         { img: "proj-elevation.jpg", alt: "강당 높은 천장에 천장 매립형 전동 엘리베이션 리프트로 내려온 빔프로젝터", t: "강당 · 전동 엘리베이션형", c: "높은 천장의 강당·대회의실에 천장 매립형 전동 엘리베이션 리프트로 설치합니다." }
@@ -1443,6 +1504,7 @@
   var sheetTitle = document.getElementById('sheet-title');
   var sheetLead = document.getElementById('sheet-lead');
   var sheetSpecs = document.getElementById('sheet-specs');
+  var sheetPdfbox = document.getElementById('sheet-pdfbox');
   var sheetGal = document.getElementById('sheet-gal');
   var sheetFig = document.getElementById('sheet-fig');
   var sheetFigImg = document.getElementById('sheet-fig-img');
@@ -1469,6 +1531,20 @@
     sheetSpecs.innerHTML = d.specs.map(function (row) {
       return '<div class="dl__row"><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
     }).join('');
+
+    if (sheetPdfbox) {
+      if (d.pdfbox) {
+        var P = d.pdfbox;
+        var pdfLabel = P.pdfLabel || '조달 제품 안내 PDF 열기';
+        sheetPdfbox.innerHTML = '<div class="pdfbox__text"><p class="pdfbox__ttl">' + P.title + '</p>'
+          + '<p class="pdfbox__note">' + P.note + '</p></div>'
+          + '<a class="btn btn--primary btn--sm pdfbox__open" href="' + P.pdf + '" target="_blank" rel="noopener" aria-label="' + pdfLabel + ' (새 창)">' + pdfLabel + ' ↗</a>';
+        sheetPdfbox.hidden = false;
+      } else {
+        sheetPdfbox.innerHTML = '';
+        sheetPdfbox.hidden = true;
+      }
+    }
     sheetTags.innerHTML = d.tags.map(function (t) {
       return '<li>' + t + '</li>';
     }).join('');
