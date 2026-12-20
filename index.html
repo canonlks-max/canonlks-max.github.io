@@ -1209,14 +1209,14 @@
             <p class="pdfbox__ttl">나라장터 조달 자동심장충격기(AED) 안내 (본체 4종 · 보관함 2종)</p>
             <p class="pdfbox__note">2026.12.20 기준 · 모델별 사양·단가·식별번호 전체 확인</p>
           </div>
-          <a class="btn btn--primary btn--sm pdfbox__open" href="나라장터_쇼핑몰_AED_제품_안내.pdf" target="_blank" rel="noopener" aria-label="조달 AED 안내 PDF 열기 (새 창)">조달 AED 안내 PDF 열기 ↗</a>
+          <a class="btn btn--primary btn--sm pdfbox__open" href="radian-aed-g2b.pdf" target="_blank" rel="noopener" aria-label="조달 AED 안내 PDF 열기 (새 창)">조달 AED 안내 PDF 열기 ↗</a>
         </div>
         <div class="pdfbox" id="sheet-pdfbox-led" hidden>
           <div class="pdfbox__text">
             <p class="pdfbox__ttl">트리엠 LED 전광판 납품사례 안내</p>
             <p class="pdfbox__note">전북권 공공기관·학교 실제 납품 및 시공 사례 확인</p>
           </div>
-          <a class="btn btn--primary btn--sm pdfbox__open" href="트리엠_LED_전광판_납품사례_안내.pdf" target="_blank" rel="noopener" aria-label="LED 납품사례 PDF 열기 (새 창)">LED 납품사례 PDF 열기 ↗</a>
+          <a class="btn btn--primary btn--sm pdfbox__open" href="triem-led-cases.pdf" target="_blank" rel="noopener" aria-label="LED 납품사례 PDF 열기 (새 창)">LED 납품사례 PDF 열기 ↗</a>
         </div>
         <figure class="sheet__fig" id="sheet-fig" hidden>
           <img id="sheet-fig-img" src="aed-wall.jpg" alt="" width="306" height="473" decoding="async">
@@ -1289,7 +1289,7 @@
       pdfbox: {
         title: "나라장터 조달 복사기 안내 (흑백 7 · 컬러 10종)",
         note: "2026.12.09 기준 · 모델별 사양·단가·식별번호 전체 확인",
-        pdf: "나라장터_쇼핑몰_복사기_제품_안내.pdf",
+        pdf: "canon-copier-g2b.pdf",
         pdfLabel: "조달 복사기 안내 PDF 열기"
       },
       tags: ["관공서", "학교", "설계사무소", "기업·사무실"],
@@ -1417,7 +1417,7 @@
       pdfbox: {
         title: "나라장터 조달 빔프로젝터 안내 (납품장소도 · 현장설치도)",
         note: "2026.12.20 기준 · 6개 모델 인도조건별 단가·사양 전체 확인",
-        pdf: "나라장터_쇼핑몰_빔프로젝터_제품_안내.pdf",
+        pdf: "canon-projector-g2b.pdf",
         pdfLabel: "조달 빔프로젝터 안내 PDF 열기"
       },
       figs: [
@@ -1554,7 +1554,7 @@
         var pdfLabel = P.pdfLabel || '조달 제품 안내 PDF 열기';
         sheetPdfbox.innerHTML = '<div class="pdfbox__text"><p class="pdfbox__ttl">' + P.title + '</p>'
           + '<p class="pdfbox__note">' + P.note + '</p></div>'
-          + '<a class="btn btn--primary btn--sm pdfbox__open" href="' + P.pdf + '" target="_blank" rel="noopener" aria-label="' + pdfLabel + ' (새 창)">' + pdfLabel + ' ↗</a>';
+          + '<a class="btn btn--primary btn--sm pdfbox__open" id="sheetPdfLink" href="' + P.pdf + '" target="_blank" rel="noopener" aria-label="' + pdfLabel + ' (새 창)">' + pdfLabel + ' ↗</a>';
         sheetPdfbox.hidden = false;
       } else {
         sheetPdfbox.innerHTML = '';
