@@ -1204,6 +1204,20 @@
         <div class="gal" id="sheet-gal" hidden></div>
         <dl class="dl" id="sheet-specs"></dl>
         <div class="pdfbox" id="sheet-pdfbox" hidden></div>
+        <div class="pdfbox" id="sheet-pdfbox-aed" hidden>
+          <div class="pdfbox__text">
+            <p class="pdfbox__ttl">나라장터 조달 자동심장충격기(AED) 안내 (본체 4종 · 보관함 2종)</p>
+            <p class="pdfbox__note">2026.12.20 기준 · 모델별 사양·단가·식별번호 전체 확인</p>
+          </div>
+          <a class="btn btn--primary btn--sm pdfbox__open" href="나라장터_쇼핑몰_AED_제품_안내.pdf" target="_blank" rel="noopener" aria-label="조달 AED 안내 PDF 열기 (새 창)">조달 AED 안내 PDF 열기 ↗</a>
+        </div>
+        <div class="pdfbox" id="sheet-pdfbox-led" hidden>
+          <div class="pdfbox__text">
+            <p class="pdfbox__ttl">트리엠 LED 전광판 납품사례 안내</p>
+            <p class="pdfbox__note">전북권 공공기관·학교 실제 납품 및 시공 사례 확인</p>
+          </div>
+          <a class="btn btn--primary btn--sm pdfbox__open" href="트리엠_LED_전광판_납품사례_안내.pdf" target="_blank" rel="noopener" aria-label="LED 납품사례 PDF 열기 (새 창)">LED 납품사례 PDF 열기 ↗</a>
+        </div>
         <figure class="sheet__fig" id="sheet-fig" hidden>
           <img id="sheet-fig-img" src="aed-wall.jpg" alt="" width="306" height="473" decoding="async">
           <figcaption><b id="sheet-fig-t"></b><span id="sheet-fig-c"></span></figcaption>
@@ -1264,11 +1278,11 @@
         { img: "plotter.jpg", alt: "사무실에 설치되어 건축 도면과 컬러 포스터를 출력 중인 캐논 대형 플로터 프린터", t: "캐논 대형 플로터 (imagePROGRAF)", c: "건축·설계 도면(CAD)부터 고화질 포스터·배너까지 출력하는 GP-5200·GP-5300 및 TM 시리즈를 공급하며, PFI 정품 잉크와 유지보수까지 함께 지원합니다." }
       ],
       specs: [
-        ["복합기", "캐논 <b>iR ADV DX</b> 시리즈 (<b>C3926 · C3930 · C5840</b> 등 흑백·컬러)"],
+        ["복합기", "캐논 <b>imageFORCE</b> 시리즈(<b>C3126 · C5150 · C7165</b> 등) 및 <b>iR ADV DX</b> 조달 라인업"],
         ["프린터", "캐논 업무용 프린터 (<b>LBP</b> 레이저 · <b>MAXIFY GX6191</b> 등)"],
         ["플로터", "캐논 <b>imagePROGRAF</b> 대형 플로터 (<b>GP-5200·5300</b> / <b>TM-5200·5300</b>)"],
         ["조달", "나라장터 종합쇼핑몰 <b>전자복사기 17종</b>(흑백 7 · 컬러 10) 및 프린터 납품 지원"],
-        ["임대", "장기 렌탈 · 단기 임대 · 월 사용량 기반 유지보수 계약"],
+        ["임대", "장기 렌탈 · 단기 임대 · 월 사용량 계약 (민간 기업 맞춤 요금 · 전북권 당일/익일 방문 AS)"],
         ["소모품", "정품 토너·드럼 · 플로터 잉크(<b>PFI-8120·8320</b>) · 프린트헤드 <b>PF-07</b> · 전산소모품"],
         ["관리", "전북권 출장 설치 · 네트워크 세팅 · 고장 대응"]
       ],
@@ -1343,7 +1357,7 @@
         ["인증", "중소벤처기업부 <b>우수조달물품</b> 지정"],
         ["구성", "AED 본체 + 보관함(옥외형 · 실내형)"],
         ["보관함", "옥외 <b>HR-OS1</b>·<b>HR-OW1</b> / 실내 <b>HR-SW1</b>·<b>HR-WW1</b>(조달 <b>HR-CS1</b>·<b>HR-CW1</b>)"],
-        ["조달", "옥외 <b>26202802</b>·<b>26202801</b> / 실내 <b>24946833</b>·<b>24946834</b>"],
+        ["조달", "옥외 <b>26202802</b>·<b>26202801</b>(등재 준비 중 · 수의계약 가능) / 실내 <b>24946833</b>·<b>24946834</b>"],
         ["대상", "공동주택 · 관공서 · 학교 등 의무설치 대상"],
         ["교체", "조달청 내용연수 6년 / 최대 10년 기준"],
         ["지원", "설치 견적 · 현장 실측"]
@@ -1505,6 +1519,8 @@
   var sheetLead = document.getElementById('sheet-lead');
   var sheetSpecs = document.getElementById('sheet-specs');
   var sheetPdfbox = document.getElementById('sheet-pdfbox');
+  var sheetPdfboxAed = document.getElementById('sheet-pdfbox-aed');
+  var sheetPdfboxLed = document.getElementById('sheet-pdfbox-led');
   var sheetGal = document.getElementById('sheet-gal');
   var sheetFig = document.getElementById('sheet-fig');
   var sheetFigImg = document.getElementById('sheet-fig-img');
@@ -1545,6 +1561,8 @@
         sheetPdfbox.hidden = true;
       }
     }
+    if (sheetPdfboxAed) sheetPdfboxAed.hidden = (key !== 'aed');
+    if (sheetPdfboxLed) sheetPdfboxLed.hidden = (key !== 'led');
     sheetTags.innerHTML = d.tags.map(function (t) {
       return '<li>' + t + '</li>';
     }).join('');
