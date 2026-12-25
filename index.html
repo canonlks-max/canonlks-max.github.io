@@ -53,7 +53,7 @@
     --r-lg:20px;
     --r-md:14px;
     --maxw:1180px;
-    --nav-h:64px;
+    --nav-h:74px;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -145,7 +145,8 @@
   .brand__logo{
     display:inline-flex;align-items:center;padding:0;background:transparent;box-shadow:none;
   }
-  .brand__logo img{display:block;height:44px;width:auto}
+  .brand__logo img{display:block;height:54px;width:auto}
+  .brand__logo .logo-on-dark{filter:drop-shadow(0 1px 4px rgba(5,13,24,.7)) drop-shadow(0 0 1px rgba(5,13,24,.9))}
   .brand__logo .logo-on-light{display:none}
   .nav.is-solid .brand__logo .logo-on-dark{display:none}
   .nav.is-solid .brand__logo .logo-on-light{display:block}
@@ -153,7 +154,7 @@
     .nav.is-solid .brand__logo .logo-on-dark{display:block}
     .nav.is-solid .brand__logo .logo-on-light{display:none}
   }
-  @media (min-width:560px){.brand__logo img{height:50px}}
+  @media (min-width:560px){:root{--nav-h:82px}.brand__logo img{height:66px}}
   .nav__links{display:none;margin-left:auto;gap:1.6rem}
   @media (min-width:880px){.nav__links{display:flex}}
   .nav__links a{
