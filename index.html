@@ -605,6 +605,7 @@
   .sheet__figs .sheet__figbox img{width:100%;height:100%;object-fit:cover;display:block}
   .sheet__figs--trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;max-width:none}
   .sheet__figs--trio .sheet__figbox{aspect-ratio:3/4}
+  .sheet__figs--trio.sheet__figs--land .sheet__figbox{aspect-ratio:4/3}
   .sheet__figs--trio figcaption{display:flex;flex-direction:column;justify-content:flex-start;min-height:2.3rem;margin-top:.45rem}
   .sheet__figs--trio figcaption b{font-size:.82rem;line-height:1.35;margin-bottom:.16rem;text-wrap:balance}
   .sheet__figs--trio figcaption > span{display:block;font-size:.7rem;line-height:1.45;text-wrap:balance}
@@ -1431,6 +1432,13 @@
         t: "일체형 PC (TX4-A5-506H)",
         c: "본체와 모니터가 하나로 합쳐진 24형 일체형 모델입니다. 좁은 민원 창구·상담석에서 공간을 줄이고 배선을 정리할 수 있으며, Windows가 포함되어 바로 사용할 수 있습니다."
       },
+      figs: [
+        { img: "pc-case-1.jpg", alt: "전산실에 대량 설치된 PC와 모니터", t: "전산실 대량 구축", c: "PC · 모니터 일괄 납품" },
+        { img: "pc-case-2.jpg", alt: "교육실에 설치된 다수의 PC와 모니터, 빔프로젝터", t: "교육실 · 강의실 세팅", c: "PC · 모니터 · 프로젝터 연동" },
+        { img: "pc-case-3.jpg", alt: "스마트 실습실에 대량 구축된 PC와 모니터", t: "스마트 실습실 구축", c: "기관 · 기업 · 교육기관 대량 설치" }
+      ],
+      figsTrio: true,
+      figsLand: true,
       specs: [
         ["주력", "<b>TU2-RH4-526</b> · 식별 <b>25935439</b><br>Ultra 5 225 · 16GB · SSD 512GB + HDD 2TB"],
         ["표준", "<b>TU2-RH4-506</b> · 식별 <b>25935440</b><br>Ultra 5 225 · 16GB · SSD 512GB"],
@@ -1725,10 +1733,11 @@
     }
     if (sheetFigs) {
       if (d.figs && d.figs.length) {
-        sheetFigs.className = 'sheet__figs' + (d.figsTrio ? ' sheet__figs--trio' : '');
+        sheetFigs.className = 'sheet__figs' + (d.figsTrio ? ' sheet__figs--trio' : '') + (d.figsLand ? ' sheet__figs--land' : '');
+        var imgDim = d.figsLand ? 'width="1200" height="900"' : (d.figsTrio ? 'width="810" height="1080"' : 'width="1000" height="750"');
         sheetFigs.innerHTML = d.figs.map(function (g) {
           var cap = (g.t || g.c) ? '<figcaption>' + (g.t ? '<b>' + g.t + '</b>' : '') + (g.c ? '<span>' + g.c + '</span>' : '') + '</figcaption>' : '';
-          return '<figure><div class="sheet__figbox"><img src="' + g.img + '" alt="' + (g.alt || g.t || '') + '" ' + (d.figsTrio ? 'width="810" height="1080"' : 'width="1000" height="750"') + ' loading="lazy" decoding="async"></div>' + cap + '</figure>';
+          return '<figure><div class="sheet__figbox"><img src="' + g.img + '" alt="' + (g.alt || g.t || '') + '" ' + imgDim + ' loading="lazy" decoding="async"></div>' + cap + '</figure>';
         }).join('');
         sheetFigs.hidden = false;
       } else {
