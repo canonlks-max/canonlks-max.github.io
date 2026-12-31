@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바른테크&amp;OA · 아이콘형 메일 서명</title>
+<style>
+  :root { --navy:#0C1828; --blue:#1E9BE0; --sky:#E8F4FC; --line:#D5E2EF; --muted:#5B6B7C; --bg:#F4F7FA; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--navy); font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif; line-height:1.62; }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 28px 18px 60px; }
+  header { border-bottom: 3px solid var(--navy); padding-bottom: 14px; margin-bottom: 22px; }
+  header h1 { font-size: 24px; margin: 0 0 6px; letter-spacing:-.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-bottom: 18px; }
+  .card h2 { font-size: 18px; margin: 0 0 10px; }
+  .card h3 { font-size: 15px; margin: 18px 0 8px; }
+  .tag { display:inline-block; background:var(--navy); color:#fff; font-size:12px; font-weight:700; border-radius:4px; padding:2px 8px; margin-right:8px; vertical-align:2px; }
+  .preview-box { background:#fff; border:1px dashed var(--line); border-radius:8px; padding:10px; text-align:center; }
+  .preview-box iframe { display:block; width:100%; border:0; background:#fff; margin:0 auto; }
+  .caption { color:var(--muted); font-size:13px; margin-top:10px; text-align:center; }
+  ol, ul { margin: 6px 0 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  .note { background: var(--sky); border-left: 4px solid var(--blue); border-radius: 4px; padding: 10px 14px; font-size: 13.5px; margin: 12px 0 0; }
+  .warn { background:#FFF7E6; border-left:4px solid #E8A317; border-radius:4px; padding:10px 14px; font-size:13.5px; margin:12px 0 0; }
+  .ok { color:#0E7A4B; font-weight:700; white-space:nowrap; }
+  .need { color:#B45309; font-weight:700; white-space:nowrap; }
+  pre.code { background:#0C1828; color:#EAF3FB; padding:14px 16px; border-radius:8px; overflow:auto; font-family:Consolas,Menlo,monospace; font-size:12.5px; line-height:1.55; white-space:pre; margin:0; max-height: 340px; }
+  .copy-row { display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+  button.copy { background:var(--blue); color:#fff; border:0; border-radius:6px; padding:9px 16px; font-size:13.5px; font-weight:700; cursor:pointer; }
+  button.copy:hover { filter:brightness(.94); }
+  button.copy.done { background:var(--navy); }
+  button.copy:disabled { background:#A9B8C8; cursor:default; }
+  .copy-msg { font-size:13px; color:var(--muted); }
+  code.inline { background:#EEF3F8; border-radius:3px; padding:1px 5px; font-family:Consolas,Menlo,monospace; font-size:12.5px; word-break:break-all; }
+  table.info { border-collapse:collapse; width:100%; font-size:13px; margin-top:8px; }
+  table.info th, table.info td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:middle; }
+  table.info th { background:#F1F5F9; white-space:nowrap; }
+  table.info td a { color:#0B74B5; word-break:break-all; }
+  table.info td .ic { display:block; width:52px; height:52px; }
+  table.info td .bthumb { display:block; width:172px; height:auto; border-radius:6px; }
+  table.info td.nm { font-weight:700; white-space:nowrap; }
+  footer { color:var(--muted); font-size:12.5px; margin-top:24px; line-height:1.7; }
+  .steps li { margin: 7px 0; }
+  @media (max-width:620px){ .wrap{padding:18px 10px 40px;} .card{padding:16px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>바른테크&amp;OA · 아이콘형 메일 서명</h1>
+  <p>딥네이비 <strong>#0C1828</strong> + 스카이 블루 <strong>#1E9BE0</strong> · 원형 아이콘 버튼 6개(홈페이지·카톡상담·전화·메일·조달자료·인스타) + 하단 그래픽 배너(주력 품목 5종) · 표(<code class="inline">&lt;table&gt;</code>) 기반 인라인 CSS · v2.1 (2026-12-31)</p>
+</header>
+
+<!-- 1. 미리보기 -->
+<section class="card">
+  <h2><span class="tag">미리보기</span> 메일 본문에 들어가는 실제 모습 (가로 600px)</h2>
+  <div class="preview-box">
+    <iframe id="sigFrame" title="바른테크&amp;OA 아이콘형 메일 서명 미리보기" scrolling="no" style="height:320px;"></iframe>
+    <div class="caption">아이콘을 누르면 각 채널로 연결됩니다. &nbsp;·&nbsp; 이 미리보기는 같은 폴더의 <code class="inline">email-sig-icons/</code> 로컬 이미지(아이콘 6종 + 하단 배너 <code class="inline">bottom-banner.png</code>)를 불러오고, <strong>복사되는 코드에는 GitHub Pages 주소</strong>(<code class="inline">https://canonlks-max.github.io/email-sig-icons/icon-*.png</code>, <code class="inline">bottom-banner.png</code>)가 들어갑니다.</div>
+  </div>
+</section>
+
+<!-- 2. 서명 코드 + 원클릭 복사 -->
+<section class="card">
+  <h2><span class="tag">서명 코드</span> 원클릭 복사 — 네이버 메일 서명 입력란에 그대로 붙여넣기</h2>
+  <pre class="code" id="codeView"></pre>
+  <div class="copy-row">
+    <button class="copy" type="button" id="btnCopyMain">서명 코드 복사</button>
+    <span class="copy-msg" id="msgMain"></span>
+    <a href="바른테크OA_버튼형_메일서명_코드.html" target="_blank" style="font-size:13px;color:#0B74B5;margin-left:auto;">순수 코드 파일 보기 ↗</a>
+  </div>
+  <div class="note">복사 버튼은 <strong>서식(HTML)과 글자(텍스트) 두 가지를 함께 복사</strong>합니다. 네이버 서명 입력란을 클릭하고 <code class="inline">Ctrl+V</code> 하면 아이콘 버튼과 하단 그래픽 배너까지 그대로 붙고, 메모장 등에는 코드 원문이 붙습니다.</div>
+</section>
+
+<!-- 3. PC 네이버 메일 등록 순서 -->
+<section class="card">
+  <h2><span class="tag">등록 순서</span> 이미지 7개 업로드(1회) → 서명 등록, 5분이면 끝납니다</h2>
+  <ol class="steps">
+    <li><strong>(먼저 1회만) 이미지 7개(아이콘 6종 + 하단 배너 <code class="inline">bottom-banner.png</code>)를 GitHub Pages에 올립니다.</strong> 4번 <em>이미지 7개 · GitHub 업로드</em>를 그대로 따라 하세요. 이미 <code class="inline">https://canonlks-max.github.io/email-sig-icons/icon-home.png</code> 가 열려도 <code class="inline">bottom-banner.png</code> 는 새로 올려야 하므로 4번을 한 번 더 따라 하세요. <em>(아직 안 올렸으면 메일에서 아이콘·하단 배너가 빈칸/깨진 이미지로 보입니다.)</em></li>
+    <li>PC 브라우저에서 <strong>https://mail.naver.com/v2/settings/sign</strong> 접속 (또는 메일 화면 왼쪽 아래 <em>환경설정 → 서명/빠른답장</em>)</li>
+    <li><strong>내 서명 → 사용함</strong> 체크 → <strong>서명 만들기</strong> → 서명 이름 입력 (예: <code class="inline">바른테크&amp;OA 아이콘형</code>)</li>
+    <li>위 <strong>[서명 코드 복사]</strong> 버튼을 누르고, 서명 <strong>내용 입력란</strong>을 클릭한 뒤 <code class="inline">Ctrl+V</code>로 붙여넣습니다.</li>
+    <li><strong>미리보기</strong>로 모양을 확인 → <strong>저장</strong> → 목록에서 그 서명을 선택하고 <strong>저장</strong>을 한 번 더 누릅니다.</li>
+    <li><strong>메일쓰기</strong>를 열어 홈페이지·카톡상담·전화·메일·조달자료·인스타 아이콘과 하단 그래픽 배너를 각각 눌러 정상 연결되는지 확인합니다.</li>
+  </ol>
+  <h3>등록할 때 유의사항</h3>
+  <ul>
+    <li><strong>이 이미지들은 GitHub Pages 고정 주소에서 불러옵니다.</strong> 주소가 곧 만료되는 블로그·첨부 이미지와 달리 계속 유지됩니다. 단, <strong>아이콘 6종과 하단 배너(총 7개)는 아직 GitHub에 올리지 않았으므로</strong>(4번 참고) 업로드 전에는 메일에 아이콘과 하단 배너가 보이지 않습니다.</li>
+    <li><strong>코드가 글자 그대로 보이면</strong> 입력란을 비우고 <code class="inline">[서명 코드 복사]</code>를 다시 눌러 붙여넣으세요. 그래도 안 되면 downloads 폴더의 <code class="inline">바른테크OA_버튼형_메일서명_코드.html</code>을 메모장으로 열어 전체 선택·복사한 뒤 붙여넣으면 됩니다.</li>
+    <li><strong>받는 사람 메일함에서 아이콘·로고가 안 보이면</strong> '외부 이미지 보기'를 눌러야 보이는 클라이언트가 있습니다. (첫 메일에서 흰 박스로 보일 수 있음)</li>
+    <li><strong>모바일 네이버 메일 앱</strong>에는 PC에서 만든 서명이 자동으로 붙지 않습니다. 필요하면 앱의 <em>≡ → 설정 → 서명</em>에서 따로 설정하세요.</li>
+    <li><strong>Gmail</strong>을 함께 쓴다면 <em>설정(톱니) → 모든 설정 보기 → 일반 → 서명</em>에서 만들고 같은 방법으로 붙여넣으면 됩니다.</li>
+    <li><strong>전화 아이콘</strong>은 대표번호 <code class="inline">063-222-9037</code>로 연결됩니다. 휴대폰 <code class="inline">010-8247-9007</code>로 받게 하려면 코드의 <code class="inline">tel:063-222-9037</code> 부분만 바꾸세요. (PC 메일에서는 글자만 보이고, 휴대폰에서 누르면 바로 걸립니다.)</li>
+  </ul>
+</section>
+
+<!-- 4. 이미지 7개 · GitHub 업로드 -->
+<section class="card">
+  <h2><span class="tag">이미지 7개</span> 원형 아이콘 6종(160×160) + 하단 배너(1200×136) · GitHub에 <code class="inline">email-sig-icons/</code> 폴더로 업로드</h2>
+  <table class="info">
+    <tr><th>이미지</th><th>버튼 / 위치</th><th>파일 (downloads/email-sig-icons/)</th><th>메일에 들어가는 주소</th><th>상태</th></tr>
+    <tr><td><img class="ic" src="email-sig-icons/icon-home.png" alt="홈페이지 아이콘"></td><td class="nm">홈페이지</td><td><code class="inline">icon-home.png</code></td><td><code class="inline">https://canonlks-max.github.io/email-sig-icons/icon-home.png</code></td><td><span class="need">업로드 필요 (현재 404)</span></td></tr>
+    <tr><td><img class="ic" src="email-sig-icons/icon-kakao.png" alt="카톡상담 아이콘"></td><td class="nm">카톡상담</td><td><code class="inline">icon-kakao.png</code></td><td><code class="inline">https://canonlks-max.github.io/email-sig-icons/icon-kakao.png</code></td><td><span class="need">업로드 필요 (현재 404)</span></td></tr>
+    <tr><td><img class="ic" src="email-sig-icons/icon-phone.png" alt="전화 아이콘"></td><td class="nm">전화</td><td><code class="inline">icon-phone.png</code></td><td><code class="inline">https://canonlks-max.github.io/email-sig-icons/icon-phone.png</code></td><td><span class="need">업로드 필요 (현재 404)</span></td></tr>
+    <tr><td><img class="ic" src="email-sig-icons/icon-mail.png" alt="메일 아이콘"></td><td class="nm">메일</td><td><code class="inline">icon-mail.png</code></td><td><code class="inline">https://canonlks-max.github.io/email-sig-icons/icon-mail.png</code></td><td><span class="need">업로드 필요 (현재 404)</span></td></tr>
+    <tr><td><img class="ic" src="email-sig-icons/icon-g2b.png" alt="조달자료 아이콘"></td><td class="nm">조달자료</td><td><code class="inline">icon-g2b.png</code></td><td><code class="inline">https://canonlks-max.github.io/email-sig-icons/icon-g2b.png</code></td><td><span class="need">업로드 필요 (현재 404)</span></td></tr>
+    <tr><td><img class="ic" src="email-sig-icons/icon-instagram.png" alt="인스타 아이콘"></td><td class="nm">인스타</td><td><code class="inline">icon-instagram.png</code></td><td><code class="inline">https://canonlks-max.github.io/email-sig-icons/icon-instagram.png</code></td><td><span class="need">업로드 필요 (현재 404)</span></td></tr>
+    <tr><td><img class="bthumb" src="email-sig-icons/bottom-banner.png" alt="하단 배너 이미지"></td><td class="nm">하단 배너</td><td><code class="inline">bottom-banner.png</code></td><td><code class="inline">https://canonlks-max.github.io/email-sig-icons/bottom-banner.png</code></td><td><span class="need">업로드 필요 (현재 404)</span></td></tr>
+  </table>
+
+  <div class="warn"><strong>중요 — 지금은 아이콘과 하단 배너가 메일에 안 보입니다.</strong> 아이콘 6종과 하단 배너 <code class="inline">bottom-banner.png</code>, 총 7개 파일은 내 PC(<code class="inline">downloads/email-sig-icons/</code>)에만 있고 GitHub에는 아직 올리지 않았습니다(무단 푸시 안 함). 아래 순서로 한 번만 올리면, 서명 코드에 적힌 <code class="inline">https://canonlks-max.github.io/email-sig-icons/</code> 아래 주소(<code class="inline">icon-*.png</code> 6개 + <code class="inline">bottom-banner.png</code>)에서 아이콘과 하단 배너가 바로 보입니다.</div>
+
+  <h3>GitHub에 <code class="inline">email-sig-icons</code> 폴더 올리기 (1회, 3분)</h3>
+  <ol class="steps">
+    <li>브라우저에서 GitHub의 홈페이지 저장소(<code class="inline">canonlks-max/canonlks-max.github.io</code>) → <strong>Add file → Upload files</strong> 를 엽니다. (홈페이지가 올라가 있는 그 저장소입니다. <code class="inline">index.html</code>, <code class="inline">logo-barun.png</code> 가 있는 곳)</li>
+    <li>파일 선택 창에서 <code class="inline">downloads/email-sig-icons</code> 폴더를 통째로 끌어다 놓습니다. (폴더째 끌어다 놓으면 <code class="inline">email-sig-icons/</code> 폴더가 그대로 생깁니다. 파일 7개를 하나씩 올린다면 먼저 <strong>Add file → Create new file</strong> 로 경로 끝에 <code class="inline">email-sig-icons/icon-home.png</code> 처럼 폴더를 만들어 주세요.)</li>
+    <li>아래 <strong>Commit changes</strong> 를 누르고 1~2분 기다립니다.</li>
+    <li>브라우저 주소창에 <code class="inline">https://canonlks-max.github.io/email-sig-icons/icon-home.png</code> 를 쳐서 아이콘이 보이면 완료입니다. 나머지 5개(<code class="inline">icon-kakao</code>, <code class="inline">icon-phone</code>, <code class="inline">icon-mail</code>, <code class="inline">icon-g2b</code>, <code class="inline">icon-instagram</code>)도 같은 주소 형식으로 확인하고, 마지막으로 <code class="inline">https://canonlks-max.github.io/email-sig-icons/bottom-banner.png</code> 를 쳐서 하단 배너 이미지가 보이는지 확인하세요.</li>
+    <li>그다음 3번 <strong>등록 순서</strong>대로 네이버 메일 서명을 붙여넣으면 메일에서 아이콘이 보입니다.</li>
+  </ol>
+  <div class="note">업로드 경로가 다르면(<code class="inline">email-sig-icons/</code> 폴더가 아니면) 서명 코드 안의 주소 7곳(아이콘 6 + 하단 배너 1)을 그 경로에 맞게 바꾸면 됩니다. 로고(<code class="inline">https://canonlks-max.github.io/logo-barun.png</code>)는 이미 올라가 있습니다.</div>
+</section>
+
+<!-- 5. 연결 주소 -->
+<section class="card">
+  <h2><span class="tag">연결 주소</span> 버튼별 실제 연결 URL (2026-12-31 확인)</h2>
+  <table class="info">
+    <tr><th>버튼</th><th>연결 대상</th><th>주소</th><th>확인</th></tr>
+    <tr><td class="nm">홈페이지</td><td>바른테크&amp;OA 공식 홈페이지</td><td><a href="https://canonlks-max.github.io" target="_blank" rel="noopener">https://canonlks-max.github.io</a></td><td class="ok">HTTP 200</td></tr>
+    <tr><td class="nm">카톡상담</td><td>카카오톡 1:1 오픈채팅 — 방 이름 «바른테크&amp;OA 구매ㆍ렌탈 견적 문의»</td><td><a href="https://open.kakao.com/o/sRfGEO3i" target="_blank" rel="noopener">https://open.kakao.com/o/sRfGEO3i</a></td><td class="ok">HTTP 200 · 1:1 Chat</td></tr>
+    <tr><td class="nm">전화</td><td>대표전화 063-222-9037</td><td><code class="inline">tel:063-222-9037</code></td><td class="ok">형식 확인</td></tr>
+    <tr><td class="nm">메일</td><td>barun_oa@naver.com</td><td><code class="inline">mailto:barun_oa@naver.com</code></td><td class="ok">형식 확인</td></tr>
+    <tr><td class="nm">조달자료</td><td>홈페이지 '01 사업 분야' 섹션 (조달 PDF 안내 카드)</td><td><a href="https://canonlks-max.github.io/#services" target="_blank" rel="noopener">https://canonlks-max.github.io/#services</a></td><td class="ok">앵커 존재 확인</td></tr>
+    <tr><td class="nm">인스타</td><td>인스타그램 @barun__oa</td><td><a href="https://www.instagram.com/barun__oa" target="_blank" rel="noopener">https://www.instagram.com/barun__oa</a></td><td class="ok">HTTP 200</td></tr>
+    <tr><td class="nm">하단 배너</td><td>하단 그래픽 배너 이미지(<code class="inline">bottom-banner.png</code> — 복사기·프린터 / 프로젝터 / 심장충격기 AED / LED전광판 / 유지보수·렌탈) 전체 클릭 → 바른테크&amp;OA 공식 홈페이지</td><td><a href="https://canonlks-max.github.io" target="_blank" rel="noopener">https://canonlks-max.github.io</a></td><td class="ok">HTTP 200</td></tr>
+  </table>
+  <div class="note">'조달자료'는 홈페이지에 <code class="inline">#procurement</code> 앵커가 없어서, 실제로 존재하는 <code class="inline">#services</code>(주력 사업·조달 PDF 안내 카드가 있는 섹션)로 연결했습니다. 카톡상담 링크는 2026-12-31 01:34에 열어 방 이름과 1:1 Chat 페이지가 뜨는 것을 확인했습니다. 하단 배너는 글자 배너 대신 5개 주력 품목을 그림 아이콘+글씨로 담은 이미지(<code class="inline">bottom-banner.png</code>, 1200×136)이며, 배너 전체가 홈페이지로 연결됩니다.</div>
+</section>
+
+<!-- 6. 파일 안내 -->
+<section class="card">
+  <h2><span class="tag">파일</span> 산출물 (downloads 폴더)</h2>
+  <table class="info">
+    <tr><th>파일</th><th>용도</th></tr>
+    <tr><td><code class="inline">바른테크OA_버튼형_메일서명.html</code></td><td>이 안내 페이지 (미리보기 · 원클릭 복사 · 등록 순서 · 이미지 업로드)</td></tr>
+    <tr><td><code class="inline">바른테크OA_버튼형_메일서명_코드.html</code></td><td>네이버 메일 서명 입력란에 붙여넣는 순수 <code class="inline">&lt;table&gt;</code> 서명 코드 원본 (로고·연락처 + 아이콘 6개 + 하단 그래픽 배너 이미지)</td></tr>
+    <tr><td><code class="inline">바른테크OA_버튼형_메일서명_미리보기.png</code></td><td>실제 표시 모습 미리보기 이미지 (가로 800px)</td></tr>
+    <tr><td><code class="inline">email-sig-icons/icon-*.png</code> (6개)</td><td>원형 아이콘 PNG 160×160 — 홈페이지·카톡상담·전화·메일·조달자료·인스타. GitHub <code class="inline">email-sig-icons/</code> 폴더로 업로드할 파일</td></tr>
+    <tr><td><code class="inline">email-sig-icons/bottom-banner.png</code></td><td>하단 그래픽 배너 PNG 1200×136 (2x, HTML에서는 598px 폭으로 표시) — 복사기·프린터 / 프로젝터 / 심장충격기 AED / LED전광판 / 유지보수·렌탈 5종 아이콘+글씨. 아이콘 6종과 함께 GitHub <code class="inline">email-sig-icons/</code> 폴더로 업로드할 7번째 파일</td></tr>
+  </table>
+</section>
+
+<footer>
+  · 이 파일은 브라우저에서 열어 미리보기·복사 버튼을 그대로 쓸 수 있습니다. (복사 버튼은 인터넷 연결 없이 동작, 미리보기 아이콘은 같은 폴더의 로컬 PNG 사용)<br>
+  · 서명 코드에는 사업체(바른테크&amp;OA) 정보만 들어가며, 개인 이름·직함 없이 회사 공통 서명으로 구성했습니다. 직장 관련 정보는 넣지 않았습니다.<br>
+  · 아이콘 6종과 하단 배너 <code class="inline">bottom-banner.png</code>, 총 7개 파일은 로컬(<code class="inline">downloads/email-sig-icons/</code>)에만 있고 GitHub에는 아직 올리지 않았습니다. 4번 안내대로 업로드해야 네이버 메일에서 아이콘과 하단 배너가 보입니다.
+</footer>
+
+</div>
+
+<!-- 서명 코드 원본 (빌드 시 채워짐) -->
+<textarea id="sigCodeSrc" hidden aria-hidden="true">&lt;!-- ═══════════════════════════════════════════════════════════════════════
+     바른테크&amp;OA · 아이콘형 메일 서명 (v2.1 · 2026-12-31)
+     · 구성: 로고·연락처 → 원형 아이콘 버튼 6개(홈페이지·카톡상담·전화·메일·조달자료·인스타) → 하단 그래픽 배너 이미지
+     · 네이버 메일: 환경설정 → 서명/빠른답장 → 서명 만들기 → 내용 입력란에 붙여넣기
+     · 이미지 주소(총 7개): https://canonlks-max.github.io/email-sig-icons/icon-*.png (아이콘 6종) + bottom-banner.png (하단 배너)
+       → 이 7개 PNG를 GitHub Pages 저장소의 email-sig-icons/ 폴더에 올려야 메일에서 아이콘과 하단 배너가 보입니다.
+       (로고 https://canonlks-max.github.io/logo-barun.png 는 이미 올라가 있습니다)
+     ═══════════════════════════════════════════════════════════════════════════ --&gt;
+&lt;table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:600px;max-width:600px;border-collapse:separate;border-spacing:0;border:1px solid #D5E2EF;border-radius:12px;background-color:#FFFFFF;font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif;color:#0C1828;"&gt;
+
+  &lt;!-- 상단 포인트 바 (스카이 블루 + 딥네이비) --&gt;
+  &lt;tr&gt;
+    &lt;td style="padding:0;font-size:0;line-height:0;"&gt;
+      &lt;table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"&gt;
+        &lt;tr&gt;
+          &lt;td width="76" height="4" bgcolor="#1E9BE0" style="width:76px;height:4px;background-color:#1E9BE0;border-radius:11px 0 0 0;font-size:0;line-height:0;"&gt;&amp;nbsp;&lt;/td&gt;
+          &lt;td height="4" bgcolor="#0C1828" style="height:4px;background-color:#0C1828;border-radius:0 11px 0 0;font-size:0;line-height:0;"&gt;&amp;nbsp;&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+
+  &lt;!-- 1) 로고 + 바른테크&amp;OA(여성기업 인증) + 연락처 --&gt;
+  &lt;tr&gt;
+    &lt;td style="padding:18px 22px 14px 22px;"&gt;
+      &lt;table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"&gt;
+        &lt;tr&gt;
+          &lt;td width="156" valign="middle" style="width:156px;padding:0 16px 0 0;"&gt;
+            &lt;a href="https://canonlks-max.github.io" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;border:0;"&gt;&lt;img src="https://canonlks-max.github.io/logo-barun.png" alt="바른테크&amp;amp;OA" width="156" height="64" style="display:block;width:156px;max-width:156px;height:auto;border:0;outline:none;text-decoration:none;"&gt;&lt;/a&gt;
+          &lt;/td&gt;
+          &lt;td valign="middle" style="padding:0 0 0 16px;border-left:1px solid #E1E9F1;"&gt;
+            &lt;table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"&gt;
+
+              &lt;tr&gt;
+                &lt;td style="padding:0 0 9px 0;line-height:1.15;white-space:nowrap;"&gt;
+                  &lt;span style="font-size:19px;font-weight:700;color:#0C1828;letter-spacing:-.5px;"&gt;바른테크&amp;amp;OA&lt;/span&gt;&lt;span style="display:inline-block;margin-left:8px;padding:2px 7px 3px 7px;background-color:#EAF4FC;border:1px solid #C4DFF4;border-radius:4px;font-size:10px;line-height:1.2;font-weight:700;color:#0F7DC0;letter-spacing:.1px;vertical-align:3px;"&gt;여성기업 인증&lt;/span&gt;
+                &lt;/td&gt;
+              &lt;/tr&gt;
+
+              &lt;tr&gt;
+                &lt;td style="padding:0 0 4px 0;font-size:12px;line-height:1.4;color:#0C1828;white-space:nowrap;"&gt;&lt;span style="color:#1E9BE0;font-weight:700;"&gt;HP&lt;/span&gt; &lt;a href="tel:010-8247-9007" style="color:#0C1828;text-decoration:none;font-weight:700;"&gt;010-8247-9007&lt;/a&gt;&lt;span style="color:#C3D0DD;"&gt; &amp;nbsp;·&amp;nbsp; &lt;/span&gt;&lt;span style="color:#1E9BE0;font-weight:700;"&gt;TEL&lt;/span&gt; &lt;a href="tel:063-222-9037" style="color:#0C1828;text-decoration:none;font-weight:700;"&gt;063-222-9037&lt;/a&gt;&lt;/td&gt;
+              &lt;/tr&gt;
+
+              &lt;tr&gt;
+                &lt;td style="padding:0 0 4px 0;font-size:12px;line-height:1.4;color:#0C1828;white-space:nowrap;"&gt;&lt;span style="color:#1E9BE0;font-weight:700;"&gt;FAX&lt;/span&gt; 063-222-9038&lt;span style="color:#C3D0DD;"&gt; &amp;nbsp;·&amp;nbsp; &lt;/span&gt;&lt;span style="color:#1E9BE0;font-weight:700;"&gt;E-MAIL&lt;/span&gt; &lt;a href="mailto:barun_oa@naver.com" style="color:#0C1828;text-decoration:none;font-weight:700;"&gt;barun_oa@naver.com&lt;/a&gt;&lt;/td&gt;
+              &lt;/tr&gt;
+
+              &lt;tr&gt;
+                &lt;td style="padding:0;font-size:11.5px;line-height:1.4;color:#5A6B7E;"&gt;전북특별자치도 전주시 완산구 척동5길 9, 1동 1층 101호&lt;/td&gt;
+              &lt;/tr&gt;
+
+            &lt;/table&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+
+  &lt;!-- 구분선 --&gt;
+  &lt;tr&gt;
+    &lt;td style="padding:0 22px;font-size:0;line-height:0;"&gt;
+      &lt;table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"&gt;
+        &lt;tr&gt;&lt;td height="1" bgcolor="#DCE6F0" style="height:1px;line-height:1px;font-size:0;background-color:#DCE6F0;"&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+
+  &lt;!-- 2) 원형 아이콘 버튼 6개 (클릭하면 해당 채널로 바로 연결) --&gt;
+  &lt;tr&gt;
+    &lt;td style="padding:14px 14px 12px 14px;"&gt;
+      &lt;table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"&gt;
+        &lt;tr&gt;
+          &lt;!-- 홈페이지 --&gt;
+          &lt;td width="16.66%" align="center" valign="top" style="width:16.66%;padding:0;text-align:center;"&gt;
+            &lt;a href="https://canonlks-max.github.io" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;border:0;color:#4B5563;"&gt;&lt;img src="https://canonlks-max.github.io/email-sig-icons/icon-home.png" alt="홈페이지" width="48" height="48" style="display:block;width:48px;height:48px;max-width:48px;border:0;outline:none;text-decoration:none;margin:0 auto;"&gt;&lt;span style="display:block;margin-top:5px;font-size:11px;line-height:1.2;font-weight:400;color:#4B5563;letter-spacing:-.1px;white-space:nowrap;text-decoration:none;"&gt;홈페이지&lt;/span&gt;&lt;/a&gt;
+          &lt;/td&gt;
+          &lt;!-- 카톡상담 (카카오톡 1:1 오픈채팅) --&gt;
+          &lt;td width="16.66%" align="center" valign="top" style="width:16.66%;padding:0;text-align:center;"&gt;
+            &lt;a href="https://open.kakao.com/o/sRfGEO3i" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;border:0;color:#4B5563;"&gt;&lt;img src="https://canonlks-max.github.io/email-sig-icons/icon-kakao.png" alt="카톡상담" width="48" height="48" style="display:block;width:48px;height:48px;max-width:48px;border:0;outline:none;text-decoration:none;margin:0 auto;"&gt;&lt;span style="display:block;margin-top:5px;font-size:11px;line-height:1.2;font-weight:400;color:#4B5563;letter-spacing:-.1px;white-space:nowrap;text-decoration:none;"&gt;카톡상담&lt;/span&gt;&lt;/a&gt;
+          &lt;/td&gt;
+          &lt;!-- 전화 (대표번호 063-222-9037 · 휴대폰으로 받게 하려면 tel:010-8247-9007 로 변경) --&gt;
+          &lt;td width="16.66%" align="center" valign="top" style="width:16.66%;padding:0;text-align:center;"&gt;
+            &lt;a href="tel:063-222-9037" style="display:inline-block;text-decoration:none;border:0;color:#4B5563;"&gt;&lt;img src="https://canonlks-max.github.io/email-sig-icons/icon-phone.png" alt="전화" width="48" height="48" style="display:block;width:48px;height:48px;max-width:48px;border:0;outline:none;text-decoration:none;margin:0 auto;"&gt;&lt;span style="display:block;margin-top:5px;font-size:11px;line-height:1.2;font-weight:400;color:#4B5563;letter-spacing:-.1px;white-space:nowrap;text-decoration:none;"&gt;전화&lt;/span&gt;&lt;/a&gt;
+          &lt;/td&gt;
+          &lt;!-- 메일 --&gt;
+          &lt;td width="16.66%" align="center" valign="top" style="width:16.66%;padding:0;text-align:center;"&gt;
+            &lt;a href="mailto:barun_oa@naver.com" style="display:inline-block;text-decoration:none;border:0;color:#4B5563;"&gt;&lt;img src="https://canonlks-max.github.io/email-sig-icons/icon-mail.png" alt="메일" width="48" height="48" style="display:block;width:48px;height:48px;max-width:48px;border:0;outline:none;text-decoration:none;margin:0 auto;"&gt;&lt;span style="display:block;margin-top:5px;font-size:11px;line-height:1.2;font-weight:400;color:#4B5563;letter-spacing:-.1px;white-space:nowrap;text-decoration:none;"&gt;메일&lt;/span&gt;&lt;/a&gt;
+          &lt;/td&gt;
+          &lt;!-- 조달자료 (홈페이지 '사업 분야' 섹션 — 조달 PDF 안내가 있는 실제 앵커) --&gt;
+          &lt;td width="16.66%" align="center" valign="top" style="width:16.66%;padding:0;text-align:center;"&gt;
+            &lt;a href="https://canonlks-max.github.io/#services" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;border:0;color:#4B5563;"&gt;&lt;img src="https://canonlks-max.github.io/email-sig-icons/icon-g2b.png" alt="조달자료" width="48" height="48" style="display:block;width:48px;height:48px;max-width:48px;border:0;outline:none;text-decoration:none;margin:0 auto;"&gt;&lt;span style="display:block;margin-top:5px;font-size:11px;line-height:1.2;font-weight:400;color:#4B5563;letter-spacing:-.1px;white-space:nowrap;text-decoration:none;"&gt;조달자료&lt;/span&gt;&lt;/a&gt;
+          &lt;/td&gt;
+          &lt;!-- 인스타그램 --&gt;
+          &lt;td width="16.66%" align="center" valign="top" style="width:16.66%;padding:0;text-align:center;"&gt;
+            &lt;a href="https://www.instagram.com/barun__oa" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;border:0;color:#4B5563;"&gt;&lt;img src="https://canonlks-max.github.io/email-sig-icons/icon-instagram.png" alt="인스타" width="48" height="48" style="display:block;width:48px;height:48px;max-width:48px;border:0;outline:none;text-decoration:none;margin:0 auto;"&gt;&lt;span style="display:block;margin-top:5px;font-size:11px;line-height:1.2;font-weight:400;color:#4B5563;letter-spacing:-.1px;white-space:nowrap;text-decoration:none;"&gt;인스타&lt;/span&gt;&lt;/a&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+
+  &lt;!-- 3) 하단 그래픽 배너 이미지 (클릭 → 홈페이지) --&gt;
+  &lt;tr&gt;
+    &lt;td style="padding:0;font-size:0;line-height:0;"&gt;
+      &lt;a href="https://canonlks-max.github.io" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;border:0;"&gt;&lt;img src="https://canonlks-max.github.io/email-sig-icons/bottom-banner.png" alt="바른테크&amp;amp;OA 주력 품목 — 복사기·프린터 | 프로젝터 | 심장충격기 AED | LED전광판 | 유지보수·렌탈" width="598" height="68" style="display:block;width:598px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;border-radius:0 0 11px 11px;"&gt;&lt;/a&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+
+&lt;/table&gt;</textarea>
+
+<script>
+(function () {
+  var sigCode = document.getElementById('sigCodeSrc').value.replace(/^\n+/, '').replace(/\s+$/, '');
+  var codeView = document.getElementById('codeView');
+  codeView.textContent = sigCode;
+
+  // 로컬 미리보기용: GitHub Pages 아이콘 주소 → 같은 폴더의 email-sig-icons/ 상대 경로
+  function previewCode(code) {
+    return code.replace(/https:\/\/canonlks-max\.github\.io\/email-sig-icons\//g, 'email-sig-icons/');
+  }
+  function docFor(code) {
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><base target="_blank"></head>' +
+           '<body style="margin:0;background:#ffffff;display:block;padding:22px 12px;box-sizing:border-box;overflow:hidden;">' +
+           '<div style="width:600px;max-width:100%;margin:0 auto;">' + previewCode(code) + '</div></body></html>';
+  }
+  function fit(frame) {
+    try {
+      var d = frame.contentDocument;
+      if (d && d.documentElement) frame.style.height = Math.max(140, d.documentElement.scrollHeight) + 'px';
+    } catch (e) {}
+  }
+  function wireFrame(frame) {
+    frame.addEventListener('load', function () {
+      fit(frame);
+      setTimeout(function () { fit(frame); }, 500);
+      setTimeout(function () { fit(frame); }, 1500);
+    });
+  }
+
+  var frame = document.getElementById('sigFrame');
+  wireFrame(frame);
+  frame.srcdoc = docFor(sigCode);
+
+  function copyRich(text, msg, btn) {
+    function ok() {
+      btn.classList.add('done');
+      var old = btn.getAttribute('data-old') || btn.textContent;
+      btn.setAttribute('data-old', old);
+      btn.textContent = '복사됨 ✓';
+      msg.textContent = '서명 입력란에 Ctrl+V로 붙여넣으세요.';
+      setTimeout(function () { btn.classList.remove('done'); btn.textContent = old; msg.textContent = ''; }, 2600);
+    }
+    function fail() { msg.textContent = '복사가 안 되면 코드를 직접 드래그해서 복사하세요.'; }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var done = false; try { done = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (done) ok(); else fail();
+    }
+    if (navigator.clipboard && window.ClipboardItem && window.Blob) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([text], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(ok, function () {
+          if (navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+        });
+        return;
+      } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else { fallback(); }
+  }
+
+  document.getElementById('btnCopyMain').addEventListener('click', function () {
+    copyRich(sigCode, document.getElementById('msgMain'), this);
+  });
+})();
+</script>
+</body>
+</html>
