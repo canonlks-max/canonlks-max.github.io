@@ -156,7 +156,7 @@
   }
   @media (min-width:560px){:root{--nav-h:82px}.brand__logo img{height:66px}}
   .nav__links{display:none;margin-left:auto;gap:1.6rem}
-  @media (min-width:880px){.nav__links{display:flex;gap:1.2rem}}@media (min-width:1240px){.nav__links{gap:1.5rem}}
+  @media (min-width:880px){.nav__links{display:flex;gap:1.6rem}}
   .nav__links a{
     position:relative;text-decoration:none;font-size:.87rem;font-weight:600;color:#fff;opacity:.78;
     padding:.35rem 0;transition:opacity .18s ease,color .18s ease;
@@ -178,6 +178,34 @@
   .tel-num{display:none}
   .tel-lbl{display:inline}
   @media (min-width:560px){.tel-num{display:inline}.tel-lbl{display:none}}
+
+  /* ---------------- top utility bar (KOSPI / KOSDAQ / weather) ---------------- */
+  .utilbar{
+    height:32px;background:rgba(6,16,28,.82);color:rgba(255,255,255,.86);
+    border-bottom:1px solid rgba(255,255,255,.10);font-size:.73rem;font-weight:600;
+    letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+    transition:background-color .2s ease,border-color .2s ease,color .2s ease;
+  }
+  .nav.is-solid .utilbar{background:#0f274a;border-bottom-color:#0b1c36;color:rgba(255,255,255,.92)}
+  .utilbar__in{height:100%;display:flex;align-items:center;justify-content:flex-end;gap:.65rem;overflow:hidden;white-space:nowrap}
+  .utilbar__grp{display:inline-flex;align-items:center;gap:.45rem}
+  .utilbar__item{display:inline-flex;align-items:center;gap:.26rem}
+  .utilbar__lbl{opacity:.72;font-weight:600}
+  .utilbar__val{font-weight:750;color:#fff}
+  .utilbar__chg{font-size:.69rem;font-weight:700}
+  .utilbar__up{color:#fb7185}
+  .utilbar__dn{color:#60a5fa}
+  .utilbar__sep{opacity:.32}
+  .utilbar__wx{display:inline-flex;align-items:center;gap:.28rem}
+  .utilbar__wx[hidden]{display:none}
+  .utilbar__wx-cond{display:none}
+  @media (min-width:560px){.utilbar__wx-cond{display:inline}}
+  @media (max-width:480px){.utilbar__chg{display:none}.utilbar{font-size:.69rem}}
+
+  /* Make header height account for 32px utility bar cleanly */
+  .nav{padding:0 !important}
+  .nav__main{height:var(--nav-h)}
+  .hero{margin-top:calc(-1 * (var(--nav-h) + 32px)) !important;padding-top:calc(var(--nav-h) + 32px) !important}
 
   /* ---------------- hero ---------------- */
   .hero{position:relative;isolation:isolate;margin-top:calc(-1 * var(--nav-h));padding-top:var(--nav-h);overflow:hidden;background:#08131f}
@@ -813,7 +841,23 @@
 <body>
 
 <header class="nav" id="nav">
-  <div class="wrap nav__in">
+  <div class="utilbar">
+    <div class="wrap utilbar__in">
+      <div class="utilbar__grp" id="nav-mkt" title="코스피·코스닥 지수 (평일 장 마감 후 자동 갱신)" aria-label="코스피 코스닥 지수">
+        <span class="utilbar__item"><span class="utilbar__lbl">코스피</span><span class="utilbar__val" id="mkt-kospi">5,177.80</span><span class="utilbar__chg utilbar__dn" id="mkt-kospi-chg">▼1.16%</span></span>
+        <span class="utilbar__sep" aria-hidden="true">|</span>
+        <span class="utilbar__item"><span class="utilbar__lbl">코스닥</span><span class="utilbar__val" id="mkt-kosdaq">779.11</span><span class="utilbar__chg utilbar__up" id="mkt-kosdaq-chg">▲2.27%</span></span>
+      </div>
+      <span class="utilbar__sep" id="utilbar-wx-sep" hidden aria-hidden="true">|</span>
+      <div class="utilbar__wx" id="nav-wx" hidden aria-label="전주 실시간 날씨">
+        <span id="nav-wx-ico" aria-hidden="true">⛅</span>
+        <span>전주</span>
+        <span class="utilbar__val" id="nav-wx-temp">--°</span>
+        <span class="utilbar__wx-cond" id="nav-wx-cond"></span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap nav__in nav__main">
     <a class="brand" href="#top" aria-label="바른테크&amp;OA 홈으로">
       <span class="brand__logo"><img class="logo-on-dark" src="logo-mark-dark.png" alt="바른테크&amp;OA" width="669" height="270" decoding="async"><img class="logo-on-light" src="logo-mark.png" alt="바른테크&amp;OA" width="669" height="270" decoding="async"></span>
     </a>
@@ -824,18 +868,6 @@
       <a href="#contact">상담·방문</a>
     </nav>
     <div class="nav__cta">
-      <div class="nav__mkt" id="nav-mkt" title="코스피·코스닥 지수 (2026-12-30 종가 기준, 접속 시 자동 갱신 시도)" aria-label="코스피 코스닥 지수">
-        <span class="nav__mkt-item"><span class="nav__mkt-name">코스피</span><b id="mkt-kospi">5,177.80</b><span class="nav__mkt-chg nav__mkt-dn" id="mkt-kospi-chg">▼1.16%</span></span>
-        <span class="nav__mkt-sep" aria-hidden="true">|</span>
-        <span class="nav__mkt-item"><span class="nav__mkt-name">코스닥</span><b id="mkt-kosdaq">779.11</b><span class="nav__mkt-chg nav__mkt-up" id="mkt-kosdaq-chg">▲2.27%</span></span>
-      </div>
-      <div class="nav__wx" id="nav-wx" hidden aria-label="전주 실시간 날씨">
-        <span class="nav__wx-ico" id="nav-wx-ico" aria-hidden="true">⛅</span>
-        <span class="nav__wx-city">전주</span>
-        <span id="nav-wx-temp">--°</span>
-        <span class="nav__wx-dot" aria-hidden="true">·</span>
-        <span class="nav__wx-cond" id="nav-wx-cond"></span>
-      </div>
       <a class="nav__tel" href="tel:010-8247-9007" aria-label="전화 010-8247-9007">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6.7 3.5 9.1 3a1 1 0 0 1 1.1.7l.9 2.6a1 1 0 0 1-.4 1.1L9.3 8.6a9.6 9.6 0 0 0 6.1 6.1l1.2-1.4a1 1 0 0 1 1.1-.4l2.6.9a1 1 0 0 1 .7 1.1l-.5 2.4a1 1 0 0 1-1 .8A16.2 16.2 0 0 1 5.9 4.5a1 1 0 0 1 .8-1z"/>
@@ -2032,57 +2064,33 @@
 
 
 
-  /* ---------- 코스피 · 코스닥 지수 (무료 조회 시도 + 직전 종가 폴백) ---------- */
+  /* ---------- 코스피 · 코스닥 지수 (market.json · 평일 장 마감 후 자동 갱신) ---------- */
   (function () {
     var box = document.getElementById('nav-mkt');
-    if (!box) return;
+    if (!box || !window.fetch) return;
     var kEl = document.getElementById('mkt-kospi');
     var kcEl = document.getElementById('mkt-kospi-chg');
     var qEl = document.getElementById('mkt-kosdaq');
     var qcEl = document.getElementById('mkt-kosdaq-chg');
     function fmt(n) { return Number(n).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-    function applyItem(valEl, chgEl, price, prev) {
-      if (!valEl || typeof price !== 'number') return;
-      valEl.textContent = fmt(price);
-      if (chgEl && typeof prev === 'number' && prev > 0) {
-        var pct = ((price - prev) / prev) * 100;
+    function applyItem(valEl, chgEl, obj) {
+      if (!valEl || !obj || typeof obj.price !== 'number') return;
+      valEl.textContent = fmt(obj.price);
+      if (chgEl && typeof obj.prev === 'number' && obj.prev > 0) {
+        var pct = ((obj.price - obj.prev) / obj.prev) * 100;
         var up = pct >= 0;
         chgEl.textContent = (up ? '▲' : '▼') + Math.abs(pct).toFixed(2) + '%';
-        chgEl.className = 'nav__mkt-chg ' + (up ? 'nav__mkt-up' : 'nav__mkt-dn');
+        chgEl.className = 'utilbar__chg ' + (up ? 'utilbar__up' : 'utilbar__dn');
       }
     }
-    try {
-      var cached = JSON.parse(window.localStorage.getItem('barun_mkt_cache') || 'null');
-      if (cached && cached.kospi) applyItem(kEl, kcEl, cached.kospi.p, cached.kospi.prev);
-      if (cached && cached.kosdaq) applyItem(qEl, qcEl, cached.kosdaq.p, cached.kosdaq.prev);
-    } catch (e) {}
-    if (!window.fetch) return;
-    function fetchIdx(sym) {
-      var target = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=2d';
-      var proxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(target);
-      return fetch(proxy).then(function (r) {
-        if (!r.ok) throw new Error('status');
-        return r.json();
-      }).then(function (j) {
-        var meta = j && j.chart && j.chart.result && j.chart.result[0] && j.chart.result[0].meta;
-        if (!meta || typeof meta.regularMarketPrice !== 'number') throw new Error('shape');
-        var prev = typeof meta.chartPreviousClose === 'number' ? meta.chartPreviousClose : meta.previousClose;
-        return { p: meta.regularMarketPrice, prev: prev };
-      });
-    }
-    Promise.all([
-      fetchIdx('^KS11').catch(function () { return null; }),
-      fetchIdx('^KQ11').catch(function () { return null; })
-    ]).then(function (res) {
-      var updated = false;
-      var save = {};
-      if (res[0]) { applyItem(kEl, kcEl, res[0].p, res[0].prev); save.kospi = res[0]; updated = true; }
-      if (res[1]) { applyItem(qEl, qcEl, res[1].p, res[1].prev); save.kosdaq = res[1]; updated = true; }
-      if (updated) {
-        box.title = '코스피·코스닥 지수 (자동 갱신됨)';
-        try { window.localStorage.setItem('barun_mkt_cache', JSON.stringify(save)); } catch (e) {}
-      }
-    }).catch(function () {});
+    fetch('./market.json?t=' + Math.floor(Date.now() / 300000))
+      .then(function (r) { if (!r.ok) throw new Error('404'); return r.json(); })
+      .then(function (d) {
+        if (d.kospi) applyItem(kEl, kcEl, d.kospi);
+        if (d.kosdaq) applyItem(qEl, qcEl, d.kosdaq);
+        if (d.updated_at) box.title = '코스피·코스닥 지수 (' + d.updated_at + ' 기준 · 평일 장 마감 후 자동 갱신)';
+      })
+      .catch(function () {});
   })();
 
   /* ---------- 전주 실시간 날씨 (Open-Meteo, 무료 공개 API) ---------- */
@@ -2126,7 +2134,7 @@
       var pm = res[1] && res[1].current && res[1].current.pm10;
       if (typeof pm === 'number') tip += ' · 미세먼지 ' + pmLabel(pm);
       box.title = tip;
-      box.hidden = false;
+      box.hidden = false; var sep = document.getElementById('utilbar-wx-sep'); if (sep) sep.hidden = false;
     }).catch(function () {});
   })();
 

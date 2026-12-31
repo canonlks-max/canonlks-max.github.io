@@ -1,0 +1,63 @@
+name: Update KOSPI & KOSDAQ
+
+on:
+  schedule:
+    # 평일(월~금) 한국시간 16:10 (UTC 07:10) 장 마감 후 자동 갱신
+    - cron: '10 7 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch latest KOSPI & KOSDAQ close
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          from datetime import datetime, timezone, timedelta
+
+          def get_idx(sym):
+              url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=5d"
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  data = json.loads(r.read().decode("utf-8"))
+              meta = data["chart"]["result"][0]["meta"]
+              price = round(float(meta["regularMarketPrice"]), 2)
+              prev = round(float(meta.get("chartPreviousClose") or meta.get("previousClose")), 2)
+              # Use last two daily closes when available for accurate day-over-day change
+              closes = data["chart"]["result"][0]["indicators"]["quote"][0].get("close") or []
+              valid = [round(float(c), 2) for c in closes if c is not None]
+              if len(valid) >= 2:
+                  price, prev = valid[-1], valid[-2]
+              return {"price": price, "prev": prev}
+
+          kospi = get_idx("%5EKS11")
+          kosdaq = get_idx("%5EKQ11")
+          kst = timezone(timedelta(hours=9))
+          out = {
+              "updated_at": datetime.now(kst).strftime("%Y-%m-%d"),
+              "kospi": kospi,
+              "kosdaq": kosdaq,
+          }
+          with open("market.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print("Updated:", out)
+          PY
+
+      - name: Commit & push if changed
+        run: |
+          if git diff --quiet market.json; then
+            echo "No change in market.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market.json
+          git commit -m "chore: update KOSPI & KOSDAQ close"
+          git push
