@@ -2031,7 +2031,7 @@
   (function initPromo() {
     var promo = document.getElementById('promo');
     if (!promo) return;
-    var PROMO_ENABLED = true;                       // [프로모션 팝업] 표시 스위치 — false면 접속해도 팝업이 열리지 않음 (다시 켜려면 true)
+    var PROMO_ENABLED = false;                       // [프로모션 팝업] 표시 스위치 — false면 접속해도 팝업이 열리지 않음 (다시 켜려면 true)
     var PROMO_HIDE_KEY = 'barun_promo_hide_date';   // [프로모션 팝업] '오늘 하루 보지 않기' 날짜 저장 키 (YYYY-MM-DD)
     var PROMO_DELAY = 700;                          // [프로모션 팝업] 페이지 접속 후 표시까지 지연(ms)
     var promoHide = document.getElementById('promo-hide-today');
