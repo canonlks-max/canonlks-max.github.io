@@ -156,7 +156,7 @@
   }
   @media (min-width:560px){:root{--nav-h:82px}.brand__logo img{height:66px}}
   .nav__links{display:none;margin-left:auto;gap:1.6rem}
-  @media (min-width:880px){.nav__links{display:flex}}
+  @media (min-width:880px){.nav__links{display:flex;gap:1.2rem}}@media (min-width:1240px){.nav__links{gap:1.5rem}}
   .nav__links a{
     position:relative;text-decoration:none;font-size:.87rem;font-weight:600;color:#fff;opacity:.78;
     padding:.35rem 0;transition:opacity .18s ease,color .18s ease;
@@ -758,6 +758,27 @@
   .promo__dismiss:hover{color:var(--brand);background:var(--surface-2)}
   .promo__dismiss:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
+  /* ---------------- header market pill (KOSPI / KOSDAQ) ---------------- */
+  .nav__mkt{
+    display:none;align-items:center;gap:.45rem;min-height:40px;padding:0 .75rem;border-radius:10px;
+    font-size:.76rem;font-weight:650;letter-spacing:-.01em;white-space:nowrap;
+    background:rgba(255,255,255,.09);color:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.20);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    transition:background-color .2s ease,border-color .2s ease,color .2s ease;
+    font-variant-numeric:tabular-nums;
+  }
+  @media (min-width:1020px){.nav__mkt{display:inline-flex}}
+  .nav.is-solid .nav__mkt{background:var(--surface-2);border-color:var(--line);color:var(--ink-2)}
+  .nav__mkt-item{display:inline-flex;align-items:baseline;gap:.28rem}
+  .nav__mkt-name{font-size:.7rem;font-weight:700;opacity:.75}
+  .nav__mkt-chg{font-size:.7rem;font-weight:700;display:none}
+  @media (min-width:1240px){.nav__mkt-chg{display:inline}}
+  .nav__mkt-up{color:#f87171}
+  .nav__mkt-dn{color:#60a5fa}
+  .nav.is-solid .nav__mkt-up{color:#dc2626}
+  .nav.is-solid .nav__mkt-dn{color:#2563eb}
+  .nav__mkt-sep{opacity:.38}
+
   /* ---------------- header weather pill ---------------- */
   .nav__wx{
     display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:0 .75rem;border-radius:10px;
@@ -775,31 +796,6 @@
   .nav__wx-dot{opacity:.55;display:none}
   @media (min-width:980px){.nav__wx-dot{display:inline}}
   .nav__wx-ico{font-size:.95rem;line-height:1}
-
-  /* ---------------- 01-B insights & new release ---------------- */
-  .insights{background:var(--bg-raise);border-top:1px solid var(--line)}
-  .ins-grid{display:grid;gap:1.15rem;grid-template-columns:1fr}
-  @media (min-width:780px){.ins-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}}
-  .ins-card{
-    display:flex;flex-direction:column;overflow:hidden;border-radius:18px;
-    background:var(--bg);border:1px solid var(--line);
-    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
-  }
-  .ins-card:hover{transform:translateY(-3px);border-color:#cbd5e1;box-shadow:0 16px 36px rgba(15,23,42,.08)}
-  .ins-card__media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0f274a;display:flex;align-items:center;justify-content:center}
-  .ins-card__media img{width:100%;height:100%;object-fit:cover;display:block}
-  .ins-card__media--navy{background:linear-gradient(135deg,#0f274a 0%,#1b3b6f 100%);color:#fff}
-  .ins-card__media--slate{background:linear-gradient(135deg,#0d2d3a 0%,#155e75 100%);color:#fff}
-  .ins-card__media svg{width:54px;height:54px;opacity:.92}
-  .ins-card__media-cap{position:absolute;left:14px;bottom:12px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78)}
-  .ins-card__body{flex:1 1 auto;display:flex;flex-direction:column;padding:1.2rem 1.25rem 1.15rem}
-  .ins-card__tag{display:inline-flex;align-self:flex-start;align-items:center;gap:.35rem;padding:.24rem .6rem;border-radius:999px;font-size:.7rem;font-weight:750;letter-spacing:.04em;color:#0f274a;background:#e8eef6;margin-bottom:.7rem}
-  .ins-card__tag--new{color:#fff;background:#0f274a}
-  .ins-card__title{margin:0 0 .45rem;font-size:1.06rem;font-weight:800;letter-spacing:-.02em;line-height:1.36;color:var(--ink)}
-  .ins-card__desc{margin:0 0 1rem;font-size:.86rem;line-height:1.6;color:var(--ink-2)}
-  .ins-card__meta{margin:auto 0 0;padding-top:.8rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:.8rem;font-weight:700;color:#0f274a}
-  .ins-card__meta a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem}
-  .ins-card__meta a:hover{text-decoration:underline}
 
   /* ---------------- refined luxury promo showcase ---------------- */
   .promo__head{background:linear-gradient(100deg,#0b1c36 0%,#122b52 58%,#193d70 100%) !important}
@@ -828,6 +824,11 @@
       <a href="#contact">상담·방문</a>
     </nav>
     <div class="nav__cta">
+      <div class="nav__mkt" id="nav-mkt" title="코스피·코스닥 지수 (2026-12-30 종가 기준, 접속 시 자동 갱신 시도)" aria-label="코스피 코스닥 지수">
+        <span class="nav__mkt-item"><span class="nav__mkt-name">코스피</span><b id="mkt-kospi">5,177.80</b><span class="nav__mkt-chg nav__mkt-dn" id="mkt-kospi-chg">▼1.16%</span></span>
+        <span class="nav__mkt-sep" aria-hidden="true">|</span>
+        <span class="nav__mkt-item"><span class="nav__mkt-name">코스닥</span><b id="mkt-kosdaq">779.11</b><span class="nav__mkt-chg nav__mkt-up" id="mkt-kosdaq-chg">▲2.27%</span></span>
+      </div>
       <div class="nav__wx" id="nav-wx" hidden aria-label="전주 실시간 날씨">
         <span class="nav__wx-ico" id="nav-wx-ico" aria-hidden="true">⛅</span>
         <span class="nav__wx-city">전주</span>
@@ -1023,61 +1024,6 @@
             </span>
           </span>
         </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ INSIGHTS & NEW RELEASE ============ -->
-  <section class="sec insights" id="insights">
-    <div class="wrap">
-      <div class="sechead rv">
-        <p class="eyebrow"><span class="dot"></span>New &amp; Insights</p>
-        <h2>신제품 · 주요 안내</h2>
-        <p>도입을 검토하시는 담당자분께 도움이 되는 신제품 소식과 실무 기준을 간결하게 전해드립니다.</p>
-      </div>
-      <div class="ins-grid">
-        <article class="ins-card rv">
-          <div class="ins-card__media">
-            <img src="promo-imageforce.jpg" alt="캐논코리아 imageFORCE C3026·C3100·C7100 시리즈 컬러 복합기" width="1200" height="560" loading="lazy" decoding="async">
-          </div>
-          <div class="ins-card__body">
-            <span class="ins-card__tag ins-card__tag--new">NEW · 신제품</span>
-            <h3 class="ins-card__title">캐논 imageFORCE<br>C3026 ~ C7100 시리즈</h3>
-            <p class="ins-card__desc">기본형 C3026 · C3100 시리즈부터 고급형 C7100 시리즈까지 폭넓게 구성된 최신 라인업입니다. 최대 4,800×2,400 dpi 고해상도, 원패스 양면 분당 120매 스캔, 세련된 기업용 디자인과 보안 설계를 갖췄습니다.</p>
-            <div class="ins-card__meta"><span>공식 신제품 라인업</span><a href="#contact">도입 문의 →</a></div>
-          </div>
-        </article>
-
-        <article class="ins-card rv">
-          <div class="ins-card__media ins-card__media--navy">
-            <span class="ins-card__media-cap">Public Procurement</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 18h20M12 3 2 8v2h20V8L12 3z"/>
-            </svg>
-          </div>
-          <div class="ins-card__body">
-            <span class="ins-card__tag">GUIDE · 공공조달</span>
-            <h3 class="ins-card__title">공공기관·학교 수의계약 및<br>사전 견적 지원 안내</h3>
-            <p class="ins-card__desc">여성기업 확인서 보유 및 조달 등록 품목을 바탕으로, 예산 편성·사전 규격서·비교견적 등 계약 준비 과정을 신속하게 지원합니다.</p>
-            <div class="ins-card__meta"><span>조달 · 행정 지원</span><a href="#contact">자료 요청 →</a></div>
-          </div>
-        </article>
-
-        <article class="ins-card rv">
-          <div class="ins-card__media ins-card__media--slate">
-            <span class="ins-card__media-cap">Safety Standard</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21s-7-4.5-9-9.5A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9 5.5C19 16.5 12 21 12 21z"/>
-              <path d="M8.5 12h2l1.2-2.5 1.8 5 1.2-2.5H16"/>
-            </svg>
-          </div>
-          <div class="ins-card__body">
-            <span class="ins-card__tag">INFO · 법정관리</span>
-            <h3 class="ins-card__title">심장충격기(AED) 설치 기준 및<br>소모품 교체 주기 안내</h3>
-            <p class="ins-card__desc">공동주택·공공기관 의무설치 기준과 더불어 패드·배터리 유효기간 확인 등 놓치기 쉬운 정기 점검 항목을 한눈에 안내해 드립니다.</p>
-            <div class="ins-card__meta"><span>안전 · 유지관리</span><a href="#contact">점검 상담 →</a></div>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -2084,6 +2030,60 @@
     if (PROMO_ENABLED && !promoHiddenToday()) window.setTimeout(openPromo, PROMO_DELAY);
   })();
 
+
+
+  /* ---------- 코스피 · 코스닥 지수 (무료 조회 시도 + 직전 종가 폴백) ---------- */
+  (function () {
+    var box = document.getElementById('nav-mkt');
+    if (!box) return;
+    var kEl = document.getElementById('mkt-kospi');
+    var kcEl = document.getElementById('mkt-kospi-chg');
+    var qEl = document.getElementById('mkt-kosdaq');
+    var qcEl = document.getElementById('mkt-kosdaq-chg');
+    function fmt(n) { return Number(n).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function applyItem(valEl, chgEl, price, prev) {
+      if (!valEl || typeof price !== 'number') return;
+      valEl.textContent = fmt(price);
+      if (chgEl && typeof prev === 'number' && prev > 0) {
+        var pct = ((price - prev) / prev) * 100;
+        var up = pct >= 0;
+        chgEl.textContent = (up ? '▲' : '▼') + Math.abs(pct).toFixed(2) + '%';
+        chgEl.className = 'nav__mkt-chg ' + (up ? 'nav__mkt-up' : 'nav__mkt-dn');
+      }
+    }
+    try {
+      var cached = JSON.parse(window.localStorage.getItem('barun_mkt_cache') || 'null');
+      if (cached && cached.kospi) applyItem(kEl, kcEl, cached.kospi.p, cached.kospi.prev);
+      if (cached && cached.kosdaq) applyItem(qEl, qcEl, cached.kosdaq.p, cached.kosdaq.prev);
+    } catch (e) {}
+    if (!window.fetch) return;
+    function fetchIdx(sym) {
+      var target = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=2d';
+      var proxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(target);
+      return fetch(proxy).then(function (r) {
+        if (!r.ok) throw new Error('status');
+        return r.json();
+      }).then(function (j) {
+        var meta = j && j.chart && j.chart.result && j.chart.result[0] && j.chart.result[0].meta;
+        if (!meta || typeof meta.regularMarketPrice !== 'number') throw new Error('shape');
+        var prev = typeof meta.chartPreviousClose === 'number' ? meta.chartPreviousClose : meta.previousClose;
+        return { p: meta.regularMarketPrice, prev: prev };
+      });
+    }
+    Promise.all([
+      fetchIdx('^KS11').catch(function () { return null; }),
+      fetchIdx('^KQ11').catch(function () { return null; })
+    ]).then(function (res) {
+      var updated = false;
+      var save = {};
+      if (res[0]) { applyItem(kEl, kcEl, res[0].p, res[0].prev); save.kospi = res[0]; updated = true; }
+      if (res[1]) { applyItem(qEl, qcEl, res[1].p, res[1].prev); save.kosdaq = res[1]; updated = true; }
+      if (updated) {
+        box.title = '코스피·코스닥 지수 (자동 갱신됨)';
+        try { window.localStorage.setItem('barun_mkt_cache', JSON.stringify(save)); } catch (e) {}
+      }
+    }).catch(function () {});
+  })();
 
   /* ---------- 전주 실시간 날씨 (Open-Meteo, 무료 공개 API) ---------- */
   (function () {
